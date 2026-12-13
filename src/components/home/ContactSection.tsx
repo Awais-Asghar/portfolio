@@ -40,7 +40,7 @@ export function ContactSection() {
   const mailto = `${profile.links.email}?subject=${encodeURIComponent("Hello from your portfolio")}&body=${encodeURIComponent(form.message)}`;
 
   return (
-    <Section id="contact" index="06" eyebrow="Contact" title="Let's build something.">
+    <Section id="contact" index="07" eyebrow="Contact" title="Let's build something.">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <p className="max-w-md text-lg leading-relaxed text-ink-2">

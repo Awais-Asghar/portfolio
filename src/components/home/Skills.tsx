@@ -1,10 +1,11 @@
+import { DocLinks } from "@/components/ui/DocLinks";
 import { profile } from "@/data/profile";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Skills() {
   return (
-    <Section id="skills" index="04" eyebrow="Toolkit" title="What I reach for.">
+    <Section id="skills" index="05" eyebrow="Toolkit" title="What I reach for.">
       <div className="grid gap-px overflow-hidden rounded-md border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
         {profile.skills.map((g, i) => (
           <Reveal key={g.group} delay={0.04 * i} className="bg-paper p-6">
@@ -42,6 +43,7 @@ export function Skills() {
                 <p className="text-ink">{l.title}</p>
                 <p className="font-mono text-xs text-muted">{l.org}</p>
                 <p className="mt-1 text-muted">{l.detail}</p>
+                <DocLinks docs={l.docs} />
               </li>
             ))}
           </ul>

@@ -43,11 +43,23 @@ export const profile = {
     "Graduate study (MS / PhD) in machine learning or hardware acceleration",
     "Remote work or relocation, including Canada",
   ],
-  about: [
-    "I graduated in 2026 with a BE in Electrical Engineering from NUST, Islamabad, with a 3.63 CGPA and a 3.94 GPA in my specialization. My final year project was an FPGA hardware accelerator for real-time image segmentation: a custom U-Net compressed 56 times, quantized to INT8, and run on a Zybo Z7-20 at under 3 W.",
-    "Most of my work lives where machine learning meets constrained hardware. I have trained segmentation and classification models, deployed classical vision on a Jetson Nano, written RISC-V processors in SystemVerilog, and built RTOS firmware on STM32. Lately I have been shipping LLM products too: a RAG exam generator, a scam-safe payments agent, a chat backend on Vercel, and a receipt-reading ledger app.",
-    "From June to October 2026 I was a Mitacs Globalink research intern at the NRC Herzberg Astronomy and Astrophysics Research Centre in Victoria, Canada, building a deep learning system that finds faint Trans-Neptunian Objects by their slow motion between telescope images, across about 29 TB of survey data.",
-  ],
+  about: {
+    lead: "I am an electrical engineer from NUST, working on machine learning, computer vision and LLM applications. Because I also design digital hardware and write firmware, I think about memory, speed and cost while I am still choosing the model.",
+    parts: [
+      {
+        label: "Research",
+        text: "At the National Research Council of Canada, I built a PyTorch system that finds faint objects beyond Neptune by their slow movement between telescope images. On planted test objects, 98.5% of what it reported was correct.",
+      },
+      {
+        label: "Hardware",
+        text: "For my final year project, my team cut a driving-scene U-Net from 8.66M to 0.54M parameters and built a SystemVerilog accelerator prototype for it on a Zynq FPGA. I have also designed RISC-V processors and built embedded systems with Arduino, ATmega328P and Jetson.",
+      },
+      {
+        label: "Products",
+        text: "I founded CashFlow, a money tracker that reads receipts. I have also built SureSend, which holds a risky PayPal payment until someone you trust confirms it, and a tool that turns lecture slides into exam papers.",
+      },
+    ],
+  },
   interests: [
     "Machine Learning",
     "Deep Learning",
@@ -56,6 +68,7 @@ export const profile = {
     "LLMs & RAG",
     "Agentic AI",
     "Edge AI & FPGA acceleration",
+    "Embedded System Design",
     "Data Science",
   ],
   education: [
@@ -63,11 +76,42 @@ export const profile = {
       school: "National University of Sciences & Technology (NUST)",
       degree: "BE Electrical Engineering",
       location: "Islamabad, Pakistan",
-      period: "Sept 2022 – June 2026",
+      period: "Sept 2022 - June 2026",
       details: [
         "CGPA 3.63 / 4.0, specialization GPA 3.94 / 4.0",
-        "Merit scholarship 2024–2026, Dean's Honor List four times",
+        "NUST SEECS Merit Scholarship for academic performance, 2024-2026",
+        "Dean's Honor List four times, 2024-2026",
+        "Prime Minister Youth Laptop Scheme (2025), a merit award received by only 12 out of 180 students",
+        "Registered Engineer with the Pakistan Engineering Council",
         "Senior design thesis: ML-based hardware accelerator for real-time image segmentation on FPGA",
+      ],
+      docs: [
+        { label: "Degree", url: "https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view" },
+        { label: "Transcript", url: "https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view" },
+      ],
+    },
+    {
+      school: "City College of Science and Commerce, Multan",
+      degree: "Intermediate (F.Sc.), Engineering Group",
+      location: "Multan, Pakistan",
+      period: "2020 - 2022",
+      details: [
+        "1064 / 1100 marks, grade A+",
+        "3rd place in BISE Multan Pre-Engineering among 70,000+ students",
+        "Intermediate Scholarship: 100% fee waiver for academic excellence",
+      ],
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1j8oYxGA-uWQaiSJteVZCLRrwK3pgM0NW/view" },
+      ],
+    },
+    {
+      school: "Board of Intermediate and Secondary Education (BISE) Multan",
+      degree: "Matriculation, Science Group",
+      location: "Multan, Pakistan",
+      period: "2020",
+      details: ["1063 / 1100 marks, grade A+"],
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1df-BNNIY8Q8ye-ixoTGefVAzgA-tXfUF/view" },
       ],
     },
   ],
@@ -76,73 +120,82 @@ export const profile = {
       role: "Mitacs Globalink Research Intern",
       org: "NRC Herzberg Astronomy & Astrophysics Research Centre",
       location: "Victoria, BC, Canada",
-      period: "June 2026 – Oct 2026",
+      period: "June 2026 - Oct 2026",
       supervisor: "Dr. Sébastien Fabbro",
       bullets: [
         "Built a deep learning system in PyTorch that detects faint, icy objects in the outer solar system by spotting slow motion between telescope images taken hours apart, while stars stay fixed.",
-        "Processed the CFHT CLASSY survey (about 29 TB of images) on the CANFAR GPU cloud platform, and trained on synthetic objects injected into real images so the model learned from known answers.",
-        "Raised result reliability to 98.5% precision, up from 81%: 1,000 of 1,015 reported objects matched the survey's answer key.",
-        "Built a fully automatic search, with no human checking, that finds half of all objects down to magnitude 26 (about 100 million times fainter than the faintest star visible by eye), close to the survey team's manually verified 26.25.",
+        "Built a pipeline on data from the 29 TB CFHT CLASSY archive on the CANFAR GPU cloud platform, and trained on synthetic objects injected into real images so the model learned from known answers.",
+        "Reached 98.5% precision on planted test objects: 1,000 of 1,015 reported objects matched the survey's answer key.",
+        "Built a separate, fully automatic stacked search that recovers half of planted slow-moving objects to magnitude 26 on a test field (about 100 million times fainter than the faintest star visible by eye), against the survey's quoted limit of 26.25.",
       ],
       tags: ["PyTorch", "Astronomy", "CANFAR", "HDF5"],
+      docs: [
+        { label: "Completion certificate", url: "https://drive.google.com/file/d/16VagDWxlw2I0r-Jxf9JLty4mj5qz5dAT/view" },
+        { label: "Award letter", url: "https://drive.google.com/file/d/1WQQ6U7vV2BOpOPwYLpR1c911uR_AJmAa/view" },
+      ],
     },
     {
       role: "Chip Design Trainee Engineer",
       org: "NUST Chip Design Centre (NCDC)",
       location: "Islamabad, Pakistan",
-      period: "Feb 2025 – May 2026",
+      period: "Feb 2025 - May 2026",
       supervisor: "Dr. Hammad M. Cheema",
       bullets: [
         "RTL design, simulation and FPGA implementation in SystemVerilog; hands-on with RISC-V, computer architecture, Linux and C.",
-        "Implemented single-cycle and 5-stage pipelined RV32I processors with hazard detection and forwarding, verified on Artix-7 at 100 MHz.",
-        "Designed a reprogrammable FPGA anti-theft car security system with debounced sensors, siren generation and a fuel-pump interlock.",
+        "Implemented single-cycle and 5-stage pipelined RV32I processors with hazard detection and forwarding, verified in simulation and targeting Artix-7 at 100 MHz.",
+        "Designed an FPGA anti-theft car security system (RTL and simulation) with debounced sensors, a fuel-pump interlock and a siren generator module.",
+        "Completed training in C/C++, digital logic design, RISC-V assembly and computer architecture, and contributed to the centre's FPGA project on an ML-based hardware accelerator for image segmentation using an encoder-decoder architecture (summer 2025 internship).",
       ],
       tags: ["SystemVerilog", "RISC-V", "Vivado", "Quartus"],
-    },
-    {
-      role: "Deep Learning Research Intern",
-      org: "Deep Learning Lab (DLL), NUST SEECS",
-      location: "Islamabad, Pakistan",
-      period: "June 2024 – Aug 2024",
-      supervisor: "Dr. Jameel Nawaz Malik",
-      bullets: [
-        "Built and evaluated CNN and transfer-learning models in PyTorch and TensorFlow with CUDA-accelerated training, focused on benchmarking and validation.",
+      docs: [
+        { label: "Internship certificate", url: "https://drive.google.com/file/d/17EuF3Bd4ZU8XQvqHsoAaCnHCkvGCVy8-/view" },
       ],
-      tags: ["PyTorch", "TensorFlow", "CUDA"],
     },
     {
       role: "Machine Learning Research Intern",
-      org: "HamsanTech, NSTP",
+      org: "Deep Learning Lab (DLL), NUST SEECS",
       location: "Islamabad, Pakistan",
-      period: "June 2024 – Aug 2024",
+      period: "June 2024 - Aug 2024",
+      supervisor: "Dr. Muhammad Jameel Nawaz",
+      bullets: [
+        "Completed a machine learning course covering supervised and unsupervised learning, deep neural networks, convolutional networks and image processing as part of a 12-week internship, and passed its exam.",
+        "Capstone: learned the CUDA architecture and used it to train machine learning models on GPUs, tuning model performance with CUDA's parallel computing.",
+      ],
+      tags: ["Deep Learning", "CNNs", "CUDA"],
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1686xZ2IDu_2av3IPY8WNXfyQLGANAISU/view" },
+      ],
+    },
+    {
+      role: "AI and ML Research Intern",
+      org: "Murabbi & HamsanTech, NSTP",
+      location: "Islamabad, Pakistan",
+      period: "June 2024 - Aug 2024",
       supervisor: "Dr. Nazia Perwaiz",
       bullets: [
-        "Built a multi-model skin cancer classification pipeline (XGBoost, AdaBoost, LightGBM, SVM, logistic regression) reaching 91% accuracy and 0.963 AUC from a single RGB image.",
-        "Delivered Power BI and Tableau dashboards and exploratory analysis on real industry datasets.",
+        "Capstone on a real healthcare problem, skin cancer detection: built a multi-model classification pipeline (XGBoost, AdaBoost, LightGBM, SVM, logistic regression) on lesion metadata, reaching 0.963 AUC with a soft-voting ensemble.",
+        "Trained in and implemented a range of machine learning techniques, and took part in a Power BI workshop on data analysis and visualization.",
       ],
-      tags: ["Scikit-learn", "XGBoost", "Power BI", "Tableau"],
+      tags: ["Scikit-learn", "XGBoost", "Power BI"],
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1yeL4FOqfRAlLYOW_Gt-sP6P088JXYRkT/view" },
+      ],
     },
     {
-      role: "Robotics & AI Tutor",
-      org: "Murabbi, NUST",
+      role: "Assistant Trainer",
+      org: "Murabbi",
       location: "Islamabad, Pakistan",
-      period: "Aug 2024",
-      supervisor: "Dr. Wajahat Hussain",
+      period: "June 2024 - July 2024",
+      supervisor: "Dr. Nazia Perwaiz",
       bullets: [
-        "Co-led a robotics and AI boot camp using EV3 kits and model training. Students built competition-winning sumo, speed and obstacle-avoiding robots and later presented them to the Prime Minister of Pakistan.",
+        "Assistant Trainer for the Murabbi STEAM Summer Camp 2024: taught and supported sessions in Math, Science, Robotics, AI, Information Security and Sports.",
+        "Helped plan lessons and ran hands-on workshops and interactive sessions; received an Esteemed Trainer certificate for conducting all sessions.",
       ],
       tags: ["Teaching", "Robotics", "Mentoring"],
-    },
-    {
-      role: "Embedded Systems Design Research Intern",
-      org: "ESDAC Lab, NUST",
-      location: "Islamabad, Pakistan",
-      period: "May 2023 – Aug 2023",
-      supervisor: "Dr. Usman Zabit",
-      bullets: [
-        "Developed and deployed Embedded Linux on FPGA and DE1-SoC boards: bootloaders, kernel configuration, GPIO, memory management and real-time processing.",
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1_SOBdY7KokQV5xQRr9XR9CzUD_-_u3jY/view" },
+        { label: "Letter", url: "https://drive.google.com/file/d/1YsoL_X1THMkGOZcsNGbmyA6A5sk0I1nS/view" },
       ],
-      tags: ["Embedded Linux", "DE1-SoC", "Verilog", "Quartus"],
     },
   ],
   publications: [
@@ -154,44 +207,7 @@ export const profile = {
     {
       title: "Real-Time Fabric Defect Detection on Edge Devices Using Classical Computer Vision",
       status: "In progress",
-      note: "Multi-method GLCM / FFT / Gabor pipeline with IoU fusion, deployed on Jetson Nano.",
-    },
-  ],
-  honors: [
-    {
-      title: "Mitacs Globalink Research Internship",
-      detail: "Fully funded international research placement at NRC Herzberg, Canada, June to October 2026.",
-      year: "2026",
-    },
-    {
-      title: "Millennium Fellowship (Class of 2025)",
-      detail: "Selected among the top 4% globally by the UN Academic Impact and Millennium Campus Network.",
-      year: "2025",
-    },
-    {
-      title: "NUST SEECS Merit Scholarship",
-      detail: "Awarded for academic performance, 2024–2026.",
-      year: "2024",
-    },
-    {
-      title: "Dean's Honor List",
-      detail: "Recognized four times for outstanding academic performance.",
-      year: "2022–2026",
-    },
-    {
-      title: "Prime Minister Youth Laptop Scheme",
-      detail: "Merit-based award for academic excellence.",
-      year: "2025",
-    },
-    {
-      title: "3rd place, BISE Multan Pre-Engineering",
-      detail: "Ranked third among 70,000+ students.",
-      year: "2022",
-    },
-    {
-      title: "Intermediate Scholarship",
-      detail: "100% fee waiver for academic excellence.",
-      year: "2020",
+      note: "Classical GLCM / FFT / Gabor detectors with IoU box merging, plus a lighter live camera script for a Jetson.",
     },
   ],
   leadership: [
@@ -199,18 +215,25 @@ export const profile = {
       title: "Millennium Fellow, BreatheSafe Initiative",
       org: "UN Academic Impact & Millennium Campus Network",
       detail:
-        "Leading a community project that deploys low-cost air quality monitors for dust, smoke and harmful gases, to protect vulnerable populations and push for cleaner air.",
+        "Completed a community project on low-cost air quality monitors for dust, smoke and harmful gases, to protect vulnerable populations and push for cleaner air.",
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1l0-tS35Gg2zSq--djjQ6pvWIRylC3p2x/view" },
+      ],
     },
     {
-      title: "Director Outreach",
-      org: "Google Developer Solution Club, NUST",
-      detail: "Ran outreach and partnerships for student developer events.",
+      title: "Outreach Director",
+      org: "Google Developer Groups on Campus (GDGoC), NUST",
+      detail: "Ran outreach and partnerships for student developer events, 2024 to 2025 tenure.",
+      docs: [
+        { label: "Certificate", url: "https://drive.google.com/file/d/1fWGrFNHdwfPTjOMD7-6ki6HoCseRHnR6/view" },
+      ],
     },
     {
       title: "Founder, CashFlow",
       org: "Startup · 2026",
       detail:
-        "Building a personal finance app that reads receipts and bank statements with AI and keeps loans and savings out of income. Live at usecashflow.vercel.app.",
+        "Building a personal finance app that reads receipts and bank statements with AI and keeps loans and savings out of income.",
+      docs: [{ label: "Live app", url: "https://usecashflow.vercel.app" }],
     },
   ],
   skills: [
@@ -252,7 +275,7 @@ export const profile = {
     },
     {
       group: "Edge AI & FPGA",
-      items: ["Quantization", "Model compression", "Vitis HLS", "Vivado", "SystemVerilog", "Verilog", "RISC-V", "Quartus", "ModelSim", "Zybo Z7-20", "Artix-7", "DE1-SoC"],
+      items: ["Quantization", "Model compression", "Vivado", "SystemVerilog", "Verilog", "RISC-V", "Quartus", "ModelSim", "Zybo Z7-20", "Artix-7", "DE1-SoC"],
     },
     {
       group: "Embedded systems",
@@ -287,7 +310,7 @@ export const profile = {
       "CUDA", "Groq", "Llama 3",
     ],
     hardware: [
-      "FPGA", "SystemVerilog", "RISC-V", "Vivado", "Vitis HLS", "Zybo Z7-20", "Verilog", "Artix-7",
+      "FPGA", "SystemVerilog", "RISC-V", "Vivado", "Zybo Z7-20", "Verilog", "Artix-7",
       "Quartus", "DE1-SoC", "STM32", "FreeRTOS", "ESP32", "Jetson Nano", "Embedded C", "C/C++",
       "UART / I2C / SPI", "MATLAB / Simulink",
     ],

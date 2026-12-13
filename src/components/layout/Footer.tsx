@@ -88,12 +88,9 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-rule">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {profile.name}. {profile.location}.
-          </p>
-          <p className="font-mono">Next.js · Vercel · Typeset in Fraunces & Inter</p>
-        </div>
+        <p className="container-x py-5 text-xs text-muted">
+          © {year} {profile.name}
+        </p>
       </div>
     </footer>
   );

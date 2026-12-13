@@ -20,7 +20,7 @@ export function Section({ id, index, eyebrow, title, intro, aside, className, ch
         {(eyebrow || title) && (
           <header className="mb-10 border-t border-rule pt-6 md:mb-14">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
+              <div>
                 {eyebrow && (
                   <p className="eyebrow">
                     {index && <span className="mr-3 text-accent">{index}</span>}
@@ -28,11 +28,11 @@ export function Section({ id, index, eyebrow, title, intro, aside, className, ch
                   </p>
                 )}
                 {title && (
-                  <h2 className="mt-3 font-serif text-[2rem] font-medium leading-[1.05] md:text-[2.75rem]">
+                  <h2 className="mt-3 text-balance font-serif text-[2rem] font-medium leading-[1.05] md:text-[2.75rem]">
                     {title}
                   </h2>
                 )}
-                {intro && <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{intro}</p>}
+                {intro && <p className="mt-4 text-base leading-relaxed text-muted">{intro}</p>}
               </div>
               {aside && <div className="shrink-0">{aside}</div>}
             </div>

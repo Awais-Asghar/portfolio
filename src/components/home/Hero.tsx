@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { categories } from "@/data/categories";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { categories } from "@/data/categories";
 import { Button } from "@/components/ui/Button";
 
 export function Hero() {
@@ -24,13 +24,9 @@ export function Hero() {
     <section className="container-x pt-14 md:pt-24">
       <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div>
-          <motion.p {...anim(0)} className="eyebrow">
-            <span className="mr-3 text-accent">●</span>
-            Portfolio · {new Date().getFullYear()} · AI Engineer, NUST
-          </motion.p>
           <motion.h1
             {...anim(1)}
-            className="mt-6 font-serif text-[2.9rem] font-medium leading-[0.98] tracking-[-0.02em] sm:text-[3.8rem] lg:text-[4.6rem]"
+            className="font-serif text-[2.9rem] font-medium leading-[0.98] tracking-[-0.02em] sm:text-[3.8rem] lg:text-[3.5rem] xl:text-[4.6rem]"
           >
             AI engineer working on{" "}
             <span className="italic text-accent" style={{ fontVariationSettings: '"opsz" 144, "SOFT" 100' }}>
@@ -57,7 +53,7 @@ export function Hero() {
           </motion.div>
           <motion.dl {...anim(4)} className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-rule pt-6">
             <Stat value={String(projects.length)} label="projects shipped" />
-            <Stat value={String(categories.length)} label="disciplines" />
+            <Stat value={String(categories.length)} label="project areas" />
             <Stat value="3.63" label="CGPA at NUST" />
           </motion.dl>
         </div>
@@ -84,11 +80,9 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <p className="mt-3 flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
-            <span>Now: open to AI / ML roles and research</span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Available
-            </span>
+          <p className="mt-3 flex items-center justify-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+            <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
+            Open to AI / ML roles and research
           </p>
         </motion.div>
       </div>

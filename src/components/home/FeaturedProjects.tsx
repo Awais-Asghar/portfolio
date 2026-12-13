@@ -12,7 +12,7 @@ export function FeaturedProjects() {
       id="work"
       index="01"
       eyebrow="Selected work"
-      title="Eight AI projects, from research to deployment."
+      title="AI projects, from research to deployment."
       intro="Deep learning research, computer vision, LLM systems, and models taken all the way to edge hardware."
       aside={
         <Link href="/projects" className="link-underline inline-flex items-center gap-2 text-sm">

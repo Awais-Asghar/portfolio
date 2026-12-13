@@ -9,7 +9,7 @@ const SECTION_TITLES: Record<string, string> = {
   about: "About",
   experience: "Experience",
   skills: "Toolkit",
-  recognition: "Recognition",
+  recognition: "Publications",
   contact: "Contact",
 };
 

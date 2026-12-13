@@ -62,7 +62,6 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
   const edu = profile.education
     .map((e) => `${e.degree}, ${e.school}, ${e.period}. ${e.details.join("; ")}.`)
     .join(" ");
-  const honors = profile.honors.map((h) => `${h.title} (${h.year})`).join("; ");
   const pubs = profile.publications.map((p) => `"${p.title}" (${p.status.toLowerCase()})`).join("; ");
   const skills = profile.skills.map((s) => `${s.group}: ${s.items.join(", ")}`).join(". ");
   const leadership = profile.leadership.map((l) => `${l.title} (${l.org})`).join("; ");
@@ -117,7 +116,7 @@ Email ${profile.email}. GitHub ${profile.links.github}. LinkedIn ${profile.links
 Resumes: AI Engineer ${siteUrl}${profile.resumes[0].file}; Hardware/EE ${siteUrl}${profile.resumes[1].file}; page ${siteUrl}/resume.
 Open to: ${profile.openTo.join("; ")}.
 Interests: ${profile.interests.join(", ")}.
-About: ${profile.about[0]} ${profile.about[2]}
+About: ${profile.about.lead} ${profile.about.parts[0].text}
 
 Education: ${edu}
 
@@ -125,7 +124,6 @@ Experience:
 ${exp}
 
 Publications in progress: ${pubs}.
-Honors: ${honors}.
 Leadership: ${leadership}.
 Skills: ${skills}.
 

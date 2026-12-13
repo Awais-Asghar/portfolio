@@ -37,10 +37,7 @@ export default async function OgImage() {
         }}
       >
         <div style={{ position: "absolute", inset: 24, border: "2px solid rgba(20,20,22,0.35)", display: "flex" }} />
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 20, letterSpacing: 6, color: "#6b6b70", fontFamily: "Inter" }}>
-            PORTFOLIO · {new Date().getFullYear()} · NUST
-          </div>
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
           <div style={{ display: "flex", width: 20, height: 20, borderRadius: 999, background: "#b8412b" }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

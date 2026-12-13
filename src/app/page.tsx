@@ -3,6 +3,7 @@ import { Marquee } from "@/components/home/Marquee";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { About } from "@/components/home/About";
 import { Experience } from "@/components/home/Experience";
+import { Education } from "@/components/home/Education";
 import { Skills } from "@/components/home/Skills";
 import { Recognition } from "@/components/home/Recognition";
 import { ContactSection } from "@/components/home/ContactSection";
@@ -63,6 +64,7 @@ export default function HomePage() {
       <FeaturedProjects />
       <About />
       <Experience />
+      <Education />
       <Skills />
       <Recognition />
       <ContactSection />
