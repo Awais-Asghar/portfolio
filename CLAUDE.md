@@ -59,12 +59,13 @@ AGENTS.md                      Next.js agent rules (points at bundled docs)
 scripts/generate-thumbnails.ts deterministic SVG thumbnail generator (~40 motif renderers)
 Thumbnails/                    raw 1536x1024 PNG thumbnail sources from Awais (gitignored)
 docs/                          README screenshots (home, projects, featured, chat, project-dark)
-resume/ai-engineer/            AI Engineer resume: .tex source + built PDF
-resume/hardware/               Hardware resume: .tex source + built PDF
+resume/ai-engineer/            AI / ML resume: .tex source + built PDF
+resume/embedded/               Embedded Systems resume: .tex source + built PDF
+resume/hardware/               FPGA / Hardware resume: .tex source + built PDF
 public/
   thumbnails/<slug>.svg        generated art, one per project (43)
   thumbnails/<slug>.jpg        custom photo thumbnails (36), used when `thumbnail` is set
-  resume/*.pdf                 the two resumes the site serves (copied from resume/*)
+  resume/*.pdf                 the three resumes the site serves (copied from resume/*)
   images/avatar.jpg            real portrait, 1122x1402 (4:5), stone backdrop
 src/
   app/
@@ -243,11 +244,9 @@ Local: copy `.env.example` → `.env.local` (none exists on this machine). Produ
 
 ## 10b. Resumes
 
-- The site serves `public/resume/Awais_Asghar_AI_Engineer.pdf` (primary) and `public/resume/Awais_Asghar_Hardware.pdf`. Both use Jake's Resume template. Only the Hardware one is built from this repo: `resume/hardware/Awais_Asghar_Hardware.tex`.
-- **AI Engineer**: since 2026-11-06 this is his own PDF from Overleaf, titled "AI and Machine Learning Engineer", copied in unchanged. It links to his Degree, Transcript, Award Letter and two Certificates on Google Drive. `resume/ai-engineer/Awais_Asghar_AI_Engineer.tex` is the older October version, kept for history; do not rebuild from it or the new content is lost.
-- **Hardware**: written 2026-09-18 for FPGA / RTL / embedded roles. Header: Canadian phone only (Pakistani number removed 2026-10-11), Gmail, LinkedIn, GitHub, Portfolio. Experience, newest first: Mitacs, NCDC, Deep Learning Lab, ESDAC (no HamsanTech). `glyphtounicode` lines removed so it builds with Tectonic.
-- **Build**: Tectonic is not installed system-wide. Download the latest `x86_64-pc-windows-msvc.zip` from `tectonic-typesetting/tectonic` releases into the scratchpad, then `tectonic -o resume/<dir> resume/<dir>/<file>.tex` and copy the PDF to `public/resume/`. Check for "Overfull" warnings; verify text with `pymupdf`.
-- `profile.resumes` lists both; `/resume` previews whichever is selected (`ResumeViewer`).
+- The site serves three two-page resumes from `public/resume/`, listed in `profile.resumes`: `Awais_Asghar_AI_Engineer.pdf` (primary, hero download button), `Awais_Asghar_Embedded_Systems.pdf` and `Awais_Asghar_Hardware.pdf` (titled FPGA and Hardware Engineer). Sources sit in `resume/ai-engineer/`, `resume/embedded/` and `resume/hardware/`; keep the file names so shared links stay valid.
+- Rebuilt 2026-12-13 from Awais's CV master (`C:\Projects\CV\Awais_Asghar_CV_Master.tex`, not in this repo). This replaces his Overleaf AI export of 2026-11-06. Header carries the Canadian phone only. No PEC document links. Left out on purpose until there is evidence: "top 4%" (Millennium), the FreeRTOS smart energy monitor project, power figures, anything on the ESDAC internship (removed at his request). Segmentation accuracy figures are for the floating point model; 570 KB is the INT8 weight size.
+- Build: `pdflatex` (in WSL on this machine) or Overleaf, two passes; check the log for "Overfull" and that each stays at two pages. Copy the PDF to both `resume/<dir>/` and `public/resume/`.
 
 ## 11. Backlog / ideas
 

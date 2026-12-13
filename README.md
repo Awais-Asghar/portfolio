@@ -25,7 +25,7 @@ FPGA accelerators, computer vision, LLM applications and embedded systems.
 
 <div align="center"><img src="docs/chat.jpg" alt="Ask about Awais" width="420"></div>
 
-**And the rest.** A contact form with validation, a honeypot and rate limiting. Two resumes with an inline preview switcher. Light and dark themes, reduced-motion support, a generated Open Graph card, sitemap and JSON-LD.
+**And the rest.** A contact form with validation, a honeypot and rate limiting. Three resumes with an inline preview switcher. Light and dark themes, reduced-motion support, a generated Open Graph card, sitemap and JSON-LD.
 
 ![Project page in dark mode](docs/project-dark.jpg)
 
@@ -61,7 +61,7 @@ The site builds and runs without either key. The chat and the form detect that a
 
 `GET /api/health` reports the deployed commit and which integrations the running deployment can see.
 
-The Hardware resume is written in Jake's LaTeX template under `resume/hardware/` and builds with `tectonic Awais_Asghar_Hardware.tex`.
+The three resumes are written in Jake's LaTeX template under `resume/ai-engineer/`, `resume/embedded/` and `resume/hardware/`, and each builds with `pdflatex` or on Overleaf.
 
 ## Docs
 

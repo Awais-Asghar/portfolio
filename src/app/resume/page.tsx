@@ -6,7 +6,7 @@ import { ResumeViewer } from "@/components/home/ResumeViewer";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `Download ${profile.name}'s resume: AI engineering and hardware / electrical engineering versions.`,
+  description: `Download ${profile.name}'s resume: AI / ML, embedded systems and FPGA / hardware versions.`,
   alternates: { canonical: "/resume" },
 };
 
@@ -16,14 +16,14 @@ export default function ResumePage() {
       <header className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
         <div className="max-w-2xl">
           <p className="eyebrow">
-            <span className="mr-3 text-accent">Resume</span>Two versions, one person
+            <span className="mr-3 text-accent">Resume</span>Three versions, one person
           </p>
-          <h1 className="mt-4 font-serif text-[2.6rem] font-medium leading-[1.02] md:text-[3.6rem]">
+          <h1 className="mt-4 text-balance font-serif text-[2.6rem] font-medium leading-[1.02] md:text-[3.6rem]">
             Pick the version that fits the role.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            The AI Engineer resume leads with machine learning, vision and LLM work. The Hardware resume leads with
-            FPGA, RTL and embedded systems. Both cover the same education and honors.
+            The AI / ML resume leads with machine learning, vision and LLM work, the Embedded Systems resume with
+            microcontrollers and firmware, and the FPGA / Hardware resume with digital design.
           </p>
         </div>
         <div className="flex flex-col gap-3">

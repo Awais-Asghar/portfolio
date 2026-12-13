@@ -113,7 +113,7 @@ If a visitor wants to contact, hire, invite or ask Awais something directly, off
 ${profile.headline}. ${profile.tagline}
 Location: ${profile.location}. Recent: ${profile.recentLocation}.
 Email ${profile.email}. GitHub ${profile.links.github}. LinkedIn ${profile.links.linkedin}.
-Resumes: AI Engineer ${siteUrl}${profile.resumes[0].file}; Hardware/EE ${siteUrl}${profile.resumes[1].file}; page ${siteUrl}/resume.
+Resumes: ${profile.resumes.map((r) => `${r.label} ${siteUrl}${r.file}`).join("; ")}; page ${siteUrl}/resume.
 Open to: ${profile.openTo.join("; ")}.
 Interests: ${profile.interests.join(", ")}.
 About: ${profile.about.lead} ${profile.about.parts[0].text}

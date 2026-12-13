@@ -15,7 +15,7 @@ export function ResumeViewer() {
 
   return (
     <div className="mt-10">
-      <ul className="grid gap-4 sm:grid-cols-2" role="tablist" aria-label="Choose a resume to preview">
+      <ul className="grid gap-4 md:grid-cols-3" role="tablist" aria-label="Choose a resume to preview">
         {profile.resumes.map((r) => {
           const selected = r.id === active;
           return (
@@ -30,7 +30,7 @@ export function ResumeViewer() {
                   selected ? "border-ink bg-paper-2" : "border-rule hover:border-rule-strong",
                 )}
               >
-                <span className="flex w-full items-center justify-between gap-3">
+                <span className="flex w-full flex-col-reverse items-start gap-2">
                   <span className="font-serif text-xl">{r.label}</span>
                   <span
                     className={cn(

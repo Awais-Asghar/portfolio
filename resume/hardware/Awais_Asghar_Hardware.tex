@@ -1,9 +1,4 @@
-%-------------------------
-% Awais Asghar — Hardware / FPGA / Embedded resume
-% Jake's Resume template (https://github.com/jakegut/resume), adapted.
-% Build: tectonic Awais_Asghar_Hardware.tex   (or pdflatex on Overleaf)
-%-------------------------
-
+% Awais Asghar, FPGA and Hardware Engineer resume. Self-contained: builds on Overleaf or with pdflatex.
 \documentclass[letterpaper,11pt]{article}
 
 \usepackage{latexsym}
@@ -17,6 +12,12 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
+\usepackage{needspace}
+% pdfLaTeX only, so the file also builds under XeTeX and Tectonic
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -24,20 +25,19 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+% Margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.4in}
 
 \urlstyle{same}
 
 \raggedbottom
-\raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
+% Section formatting
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
@@ -52,17 +52,17 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \begin{tabularx}{0.98\textwidth}[t]{X@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabularx}\vspace{-7pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \needspace{4\baselineskip}\item
+    \begin{tabularx}{0.98\textwidth}{X@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabularx}\vspace{-7pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -74,186 +74,178 @@
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\setlist{itemsep=0pt}
 \begin{document}
 
-%----------HEADING----------
 \begin{center}
     \textbf{\Huge \scshape Awais Asghar} \\ \vspace{3pt}
-    \small Hardware Engineer \\ \vspace{3pt}
+    \large FPGA and Hardware Engineer \\ \vspace{3pt}
     \small +1 250 507 9045 $|$ \href{mailto:awaisasghara786@gmail.com}{\underline{awaisasghara786@gmail.com}} $|$
+    \href{https://awais-asghar.vercel.app/}{\underline{Portfolio}} $|$
     \href{https://www.linkedin.com/in/awais--asghar}{\underline{LinkedIn}} $|$
-    \href{https://github.com/Awais-Asghar}{\underline{GitHub}} $|$
-    \href{https://awais-asghar.vercel.app}{\underline{Portfolio}}
+    \href{https://github.com/Awais-Asghar}{\underline{GitHub}}
 \end{center}
+\vspace{-6pt}
 
-%-----------INTERESTS-----------
-\section{Interests}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     FPGA Design, RTL / SystemVerilog, RISC-V \& Computer Architecture, Hardware Accelerators for ML, Hardware-Software Co-Design, Embedded Systems, RTOS, Edge AI
-    }}
- \end{itemize}
+\section{Summary}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+Electrical engineer from NUST focused on digital design: SystemVerilog RTL, RISC-V processors, computer architecture and hardware accelerators for deep learning. Co-developed a U-Net accelerator for a Zynq FPGA as a final year project.
+}}
+\end{itemize}
+\vspace{-11pt}
 
-%-----------EDUCATION-----------
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
-      {Bachelor of Engineering in Electrical Engineering}{Sept 2022 -- June 2026}
-      \resumeItemListStart
-        \resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 -- 2026}
-        \resumeItem{Senior Design Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+\resumeSubHeadingListStart
+\resumeSubheading
+{National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
+{BE Electrical Engineering $|$ \href{https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view}{\underline{Degree}} $|$ \href{https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view}{\underline{Transcript}}}{Sept 2022 to June 2026}
+\resumeItemListStart
+\resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 to 2026 \quad Dean's Honor List (4 times)}
+\resumeItem{Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA (Supervisor: Dr. Hammad M. Cheema)}
+\resumeItem{Coursework: Digital System Design, Computer Architecture, Embedded System Design, Microprocessor Systems, Parallel and Distributed Processing, Digital Signal Processing, Signals and Systems, Electronic Circuit Design}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-%-----------EXPERIENCE-----------
 \section{Experience}
-  \resumeSubHeadingListStart
+\resumeSubHeadingListStart
+\resumeSubheading
+{Chip Design Trainee Engineer}{Feb 2025 to May 2026}
+{NUST Chip Design Centre (NCDC), under Dr. Hammad M. Cheema $|$ \href{https://drive.google.com/file/d/17EuF3Bd4ZU8XQvqHsoAaCnHCkvGCVy8-/view}{\underline{Certificate}}}{Islamabad, Pakistan}
+\resumeItemListStart
+\resumeItem{Training (Feb to May 2025): digital design in SystemVerilog on Xilinx and Intel FPGA tool flows, covering RTL design, simulation and verification}
+\resumeItem{Internship (June to Aug 2025): C/C++, digital logic design, RISC-V assembly and computer architecture; contributed to an ML-based hardware accelerator for image segmentation using an encoder-decoder architecture on FPGA}
+\resumeItem{Final year project hosted at NCDC (Sept 2025 to May 2026): INT8 U-Net accelerator for image segmentation on a Zynq-7020 FPGA (see Projects)}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Mitacs Globalink Research Intern}{June 2026 -- Oct 2026}
-      {NRC Herzberg Institute of Astrophysics}{Victoria, BC, Canada}
-      \resumeItemListStart
-        \resumeItem{Applied ML research on large astrophysical image datasets under Dr. Sebastien Fabbro: model development, HDF5 data pipelines and scientific computing workflows on the CANFAR platform}
-      \resumeItemListEnd
+\resumeSubheading
+{Mitacs Globalink Research Intern}{June 2026 to Oct 2026}
+{NRC Herzberg Astronomy and Astrophysics, with Dr. Sebastien Fabbro $|$ \href{https://drive.google.com/file/d/1WQQ6U7vV2BOpOPwYLpR1c911uR_AJmAa/view}{\underline{Award Letter}} $|$ \href{https://drive.google.com/file/d/16VagDWxlw2I0r-Jxf9JLty4mj5qz5dAT/view}{\underline{Certificate}}}{Victoria, BC, Canada}
+\resumeItemListStart
+\resumeItem{Built a deep learning system (PyTorch) that detects faint, icy objects in the outer solar system by spotting slow motion between telescope images taken hours apart, while stars stay fixed}
+\resumeItem{Built HDF5 data pipelines on the CANFAR science platform using data from the 29 TB CFHT CLASSY survey archive (data processed with GPUs, model training run as CPU jobs)}
+\resumeItem{Reached 98.5\% precision: 1,000 of 1,015 reported objects matched planted test objects}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Chip Design Trainee Engineer}{Feb 2025 -- May 2026}
-      {NUST Chip Design Centre (NCDC)}{Islamabad, Pakistan}
-      \resumeItemListStart
-        \resumeItem{Designed, simulated and implemented digital systems in SystemVerilog on Xilinx and Intel FPGAs, covering RTL design, verification, timing closure and on-board bring-up under Dr. Hammad M. Cheema}
-        \resumeItem{Built a 5-stage pipelined RV32I RISC-V processor with hazard detection, forwarding and pipeline registers; verified on a Nexys A7 (Artix-7) at 100 MHz with roughly 4$\times$ the throughput of the single-cycle design}
-        \resumeItem{Designed a reprogrammable FPGA anti-theft car security system on the DE1-SoC: FSM control, sensor debouncing, siren generation and a fuel-pump safety interlock, verified glitch-free in ModelSim}
-      \resumeItemListEnd
+\resumeSubheading
+{Machine Learning Research Intern}{June 2024 to Aug 2024}
+{Deep Learning Lab, NUST SEECS, under Dr. Muhammad Jameel Nawaz $|$ \href{https://drive.google.com/file/d/1686xZ2IDu_2av3IPY8WNXfyQLGANAISU/view}{\underline{Certificate}}}{Islamabad, Pakistan}
+\resumeItemListStart
+\resumeItem{Capstone: studied the CUDA architecture and used it to train machine learning models efficiently on GPUs}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-    \resumeSubheading
-      {Deep Learning Research Intern}{June 2024 -- Aug 2024}
-      {Deep Learning Lab (DLL), NUST SEECS}{Islamabad, Pakistan}
-      \resumeItemListStart
-        \resumeItem{Trained and benchmarked CNN and transfer-learning models with CUDA-accelerated PyTorch and TensorFlow, the model-side groundwork for later FPGA deployment}
-      \resumeItemListEnd
+\section{FPGA and RTL Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{FPGA U-Net Accelerator (Thesis)} $|$ \emph{SystemVerilog, TensorFlow, Zybo Z7-20} $|$ \href{https://github.com/Awais-Asghar/Hardware-Accelerator-For-Image-Segmentation}{\underline{GitHub}}}{2025 to 2026}
+\resumeItemListStart
+\resumeItem{Problem: the original U-Net (8.66M parameters, 32 MB) far exceeds the on-chip memory of a small FPGA}
+\resumeItem{Designed, trained and compared five U-Net variants (8.66M down to 0.13M parameters) and selected a 0.54M-parameter model for the best accuracy to size trade-off}
+\resumeItem{The selected 0.54M-parameter model reaches 97.04\% pixel accuracy, 72\% mIoU and 0.79 F1 on 200 test images (floating point); its INT8 weights take 570 KB, 56x smaller than the 32 MB baseline}
+\resumeItem{Co-developed a 10-module SystemVerilog accelerator as a team (3x3 systolic MAC array, shared convolution engine, line-buffer window generator, max pooling, upsampling, controller FSM)}
+\resumeItem{The ARM Cortex-A9 starts the accelerator over AXI GPIO; 68 of 68 simulation test cases passed, estimated utilisation stayed under 80\% (LUT 34\%, FF 21\%, DSP 31\%, BRAM 77\%), and a reduced 16x16 build ran on the board in about 34 ms at 40 MHz}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Embedded Systems Design Research Intern}{May 2023 -- Aug 2023}
-      {ESDAC Lab, NUST}{Islamabad, Pakistan}
-      \resumeItemListStart
-        \resumeItem{Developed and deployed Embedded Linux on FPGA and DE1-SoC boards under Dr. Usman Zabit: bootloaders, kernel configuration, GPIO bring-up, memory-management tuning and real-time data handling}
-        \resumeItem{Tools: Intel Quartus, Verilog, Linux kernel, RealVNC, FileZilla}
-      \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{5-Stage Pipelined RISC-V Processor} $|$ \emph{SystemVerilog, Vivado} $|$ \href{https://github.com/Awais-Asghar/5-Stage-Pipelined-RISC-V-Processor-on-FPGA}{\underline{GitHub}}}{2025}
+\resumeItemListStart
+\resumeItem{Designed an RV32I-based processor in SystemVerilog with IF, ID, EX, MEM and WB stages, starting from my single-cycle design}
+\resumeItem{Added pipeline registers, a forwarding unit, a hazard detection unit with stall and flush control, and branch logic}
+\resumeItem{Wrote 11 module testbenches and RISC-V assembly test programs, and examined forwarding and stall behaviour in Vivado waveforms}
+\resumeItemListEnd
 
-  \resumeSubHeadingListEnd
+\resumeProjectHeading
+{\textbf{Single-Cycle RISC-V Processor} $|$ \emph{SystemVerilog, Vivado} $|$ \href{https://github.com/Awais-Asghar/Single-Cycle-RISC-V-Processor-Implemented-on-FPGA}{\underline{GitHub}}}{2025}
+\resumeItemListStart
+\resumeItem{Built an RV32I-based single-cycle datapath and control in nine SystemVerilog modules: program counter, instruction and data memories, register file, ALU, immediate generator, branch comparator and control unit}
+\resumeItem{Wrote a testbench for each module and ran RISC-V assembly test programs in Vivado simulation}
+\resumeItemListEnd
 
-%-----------PROJECTS-----------
-\section{Selected Projects}
-    \resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{FPGA-Based Smart Car Security System} $|$ \emph{SystemVerilog, Verilog, ModelSim} $|$ \href{https://github.com/Awais-Asghar/FPGA-Based-Smart-Car-Security-System}{\underline{GitHub}}}{2025}
+\resumeItemListStart
+\resumeItem{Designed a concealed anti-theft system in SystemVerilog and Verilog: a five-state FSM with six debounced inputs}
+\resumeItem{Implemented automatic arming after the doors close, separate entry countdowns for driver and passenger doors, a timed two-tone siren and a fuel-pump interlock released by a hidden switch with the brake}
+\resumeItem{Wrote the time parameter module with reprogramming support and tested the modules with testbenches in ModelSim simulation}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-      \resumeProjectHeading
-          {\textbf{FPGA U-Net Accelerator for Image Segmentation} $|$ \emph{SystemVerilog, Vitis HLS, Zybo Z7-20}}{2025 -- 2026}
-          \resumeItemListStart
-            \resumeItem{Final year project: hardware-software co-design of a U-Net segmentation accelerator on a Zynq-7000 SoC, from training and INT8 quantization to RTL and bitstream}
-            \resumeItem{Compressed the model 56$\times$ to 570 KB so it fits in on-chip BRAM; 97\% pixel accuracy and 72\% mIoU on the CARLA driving dataset at 1.65 -- 2.66 W, with 68/68 RTL testbenches passing}
-          \resumeItemListEnd
+\section{Architecture, HPC and Embedded Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{Cache Architecture Simulator} $|$ \emph{C++, RISC-V} $|$ \href{https://github.com/Awais-Asghar/Cache-Architecture-Simulator-Design}{\underline{GitHub}}}{Oct 2025}
+\resumeItemListStart
+\resumeItem{Added LRU replacement to the cache model of a C++ RISC-V (RV32I) emulator that reports hits, misses and miss rate}
+\resumeItem{On a quicksort benchmark, LRU cut misses of a 4-way, 256-set cache from 9,339 to 2,412 (74\% fewer) against a fixed-way baseline; on a shortest path benchmark, from 9,459 to 8,839}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{5-Stage Pipelined RISC-V Processor on FPGA} $|$ \emph{SystemVerilog, Vivado} $|$ \href{https://github.com/Awais-Asghar/5-Stage-Pipelined-RISC-V-Processor-on-FPGA}{\underline{Github Repo}}}{2025}
-          \resumeItemListStart
-            \resumeItem{IF/ID/EX/MEM/WB pipeline supporting the full RV32I ISA (R, I, S, B, U, J) with a hazard unit, data forwarding and pipeline registers; simulated and tested on hardware at 100 MHz}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Parallel 2D Heat Equation Solver} $|$ \emph{C, MPI, OpenMP, AMD EPYC 7452} $|$ \href{https://github.com/Awais-Asghar/Laplace-Solver-Supercomputer}{\underline{GitHub}}}{2026}
+\resumeItemListStart
+\resumeItem{Individual course project: solved the 2D Laplace heat equation in serial, MPI and OpenMP versions and benchmarked them on the NUST RCMS supercomputer (AMD EPYC 7452)}
+\resumeItem{MPI reached a 3.06x speedup at 8 processes on a 256 grid, while OpenMP did not scale beyond 2 threads}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{Single-Cycle RISC-V Processor on FPGA} $|$ \emph{SystemVerilog, Vivado} $|$ \href{https://github.com/Awais-Asghar/Single-Cycle-RISC-V-Processor-Implemented-on-FPGA}{\underline{Github Repo}}}{2025}
-          \resumeItemListStart
-            \resumeItem{Complete datapath and control: instruction and data memories, ALU, immediate generator, branch comparator and control unit for the whole RV32I instruction set}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Real-Time Fabric Defect Detection} $|$ \emph{Python, OpenCV, Jetson Orin Nano} $|$ \href{https://github.com/Awais-Asghar/Real-Time-Fabric-Defect-Detection-on-Jetson-Nano}{\underline{GitHub}}}{Dec 2025}
+\resumeItemListStart
+\resumeItem{Team of four: detected fabric holes and line defects with classical computer vision only, so no training data or labels are needed}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{FPGA-Based Smart Car Security System} $|$ \emph{Verilog, Quartus, DE1-SoC} $|$ \href{https://github.com/Awais-Asghar/FPGA-Based-Smart-Car-Security-System}{\underline{Github Repo}}}{2025}
-          \resumeItemListStart
-            \resumeItem{Concealed, reprogrammable anti-theft FSM with debounced sensor inputs, timed siren generation and a fuel-pump interlock; timers and debouncers verified against expected durations}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Automated Egg Incubator} $|$ \emph{ATmega328P, Embedded C, Proteus} $|$ \href{https://github.com/Awais-Asghar/Fully-Automated-Egg-Incubator}{\underline{GitHub}}}{June 2024}
+\resumeItemListStart
+\resumeItem{Programmed automatic egg turning with a stepper motor and A4988 driver, relay-based humidity control, temperature and humidity alarms on a buzzer and an LCD status display}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-      \resumeProjectHeading
-          {\textbf{FreeRTOS Smart Energy Monitor} $|$ \emph{STM32F746, FreeRTOS, ESP32, C} $|$ \href{https://github.com/Awais-Asghar/FreeRTOS-Based-Smart-Energy-Monitor-using-STM32}{\underline{Github Repo}}}{Dec 2025}
-          \resumeItemListStart
-            \resumeItem{Independent RTOS tasks for ZMPT101B/ACS712 acquisition, Vrms/Irms/kWh computation with DC-offset removal and local display; UART link to an ESP32 that publishes to a Firebase dashboard}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Real-Time Fabric Defect Detection on Jetson Nano} $|$ \emph{Python, OpenCV, Jetson Nano} $|$ \href{https://github.com/Awais-Asghar/Real-Time-Fabric-Defect-Detection-on-Jetson-Nano}{\underline{Github Repo}}}{Dec 2025}
-          \resumeItemListStart
-            \resumeItem{Classical multi-method pipeline (GLCM, FFT, Gabor, variance, background subtraction, edge-Hough) with IoU box fusion, optimized for live camera input on a low-power edge device; paper in progress}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Crowd-Sourced AQI Monitoring System} $|$ \emph{Arduino, C++, PMS5003, MQ-series} $|$ \href{https://github.com/Awais-Asghar/Crowd-Sourced-AQI-Monitoring-System}{\underline{Github Repo}}}{Nov 2024}
-          \resumeItemListStart
-            \resumeItem{Six-sensor IoT node measuring PM2.5, PM10, CO, temperature, humidity and pressure with real-time AQI estimation at 99\% agreement with US Embassy Islamabad readings}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Fully Automated Egg Incubator} $|$ \emph{ATmega328P, Embedded C, Proteus} $|$ \href{https://github.com/Awais-Asghar/Fully-Automated-Egg-Incubator}{\underline{Github Repo}}}{June 2024}
-          \resumeItemListStart
-            \resumeItem{Closed-loop temperature and humidity control with stepper-motor egg turning, LCD status and buzzer alarms; 100\% pigeon-egg hatch rate in 18 days}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Cache Architecture Simulator} $|$ \emph{C, C++} $|$ \href{https://github.com/Awais-Asghar/Cache-Architecture-Simulator-Design}{\underline{Github Repo}}}{Oct 2025}
-          \resumeItemListStart
-            \resumeItem{From-scratch cache simulator replaying memory traces to measure hits, misses and evictions, with an analysis of LRU versus random replacement}
-          \resumeItemListEnd
-
-    \resumeSubHeadingListEnd
-
-%-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{HDL \& FPGA}{: SystemVerilog, Verilog, RTL Design, RISC-V (RV32I), Computer Architecture, Digital System Design, Timing Analysis, Zybo Z7-20 (Zynq-7000), Nexys A7 (Artix-7), DE1-SoC} \\
-     \textbf{EDA \& Simulation}{: Xilinx Vivado, Vitis HLS, Intel Quartus, ModelSim, Proteus, NI Multisim, PSpice, LabVIEW, Venus (RISC-V)} \\
-     \textbf{Embedded Systems}{: STM32 (F746), ESP32, Arduino / ATmega328P / ATmega16A, Pixhawk, FreeRTOS, Embedded Linux, Jetson Nano, UART / I2C / SPI, sensor interfacing, PID control} \\
-     \textbf{Languages}{: C, C++, Embedded C, Assembly, Python, CUDA, MATLAB / Simulink} \\
-     \textbf{ML for the Edge}{: PyTorch, TensorFlow, Keras, OpenCV, model quantization (INT8), PYNQ} \\
-     \textbf{Tools}{: Git / GitHub, Linux, IAR Workbench, Atmel Studio, Arduino IDE, Mission Planner / ArduPilot, Jupyter, LaTeX}
-    }}
- \end{itemize}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{HDL and FPGA}{: SystemVerilog, Verilog, RTL design, simulation and verification, AXI, RISC-V (RV32I), Zybo Z7-20, Nexys A7, DE1-SoC} \\
+\textbf{EDA and simulation}{: Vivado, Quartus, ModelSim, Proteus, PSpice, NI Multisim, Venus (RISC-V)} \\
+\textbf{Languages}{: C, C++, Embedded C, Assembly (RISC-V), Python, MATLAB / Simulink, CUDA} \\
+\textbf{Embedded and HPC}{: STM32, ESP32, Arduino, FreeRTOS, Embedded Linux, UART, I2C, SPI, MPI, OpenMP, OpenCL} \\
+\textbf{ML for hardware}{: PyTorch, TensorFlow, Keras, OpenCV, INT8 quantization, model compression}
+}}
+\end{itemize}
+\vspace{-11pt}
 
-%-----------PUBLICATIONS-----------
-\section{Publications (In Progress)}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Design of a Novel Lightweight U-Net Architecture for Efficient Semantic Segmentation:} based on the FPGA accelerator FYP and driving-scene segmentation research at NUST SEECS \\
-     \textbf{Real-Time Fabric Defect Detection on Edge Devices Using Classical Computer Vision:} multi-method pipeline deployed on Jetson Nano
-    }}
- \end{itemize}
+\section{Publications (In Preparation)}
+\resumeItemListStart
+\resumeItem{\textbf{A. Asghar}, M. Haris, ``Design of a Novel Lightweight U-Net Architecture for Efficient Semantic Segmentation''}
+\resumeItem{\textbf{A. Asghar}, ``Real-Time Fabric Defect Detection on Edge Devices Using Classical Computer Vision''}
+\resumeItemListEnd
+\vspace{-11pt}
 
-%-----------CERTIFICATIONS-----------
-\section{Certifications and Relevant Coursework}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{NUST \& NCDC Coursework}: Digital System Design, Computer Architecture, RISC-V, Embedded System Design, Digital Signal Processing, Signals and Systems, Electronic Circuit Design, Control Systems, Communication Systems, Electrical Machines, Linux \\
-     \textbf{Deep Learning Specialization} (5-Course Series), deeplearning.ai: neural networks, CNNs, sequence models, hyperparameter tuning \\
-     \textbf{Machine Learning Specialization} (3-Course Series), deeplearning.ai: supervised and unsupervised learning, reinforcement learning \\
-     \textbf{Deep Learning Course Series}, MIT 6.S191: computer vision, generative modeling, transformers
-    }}
- \end{itemize}
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+Machine Learning Specialization (3 courses), DeepLearning.AI; Deep Learning Specialization (5 courses), DeepLearning.AI; Introduction to Deep Learning (6.S191), MIT
+}}
+\end{itemize}
+\vspace{-11pt}
 
-%-----------HONORS-----------
 \section{Honors and Achievements}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \begin{itemize}[leftmargin=0.15in]
-       \item Mitacs Globalink Research Internship: fully funded international placement at NRC Herzberg, Canada (June to Oct 2026)
-       \item Millennium Fellow: selected among the top 4\% globally by the UN Academic Impact and Millennium Campus Network
-       \item NUST SEECS Merit Scholarship, 2024 -- 2026
-       \item Dean's Honor List: recognized 4 times for outstanding academic performance
-       \item Prime Minister Youth Laptop Scheme, 2025, awarded for academic excellence
-       \item 3rd place, BISE Multan Pre-Engineering, among 70,000+ students
-       \item Intermediate Scholarship: 100\% fee waiver based on exceptional academic performance
-     \end{itemize}
-    }}
- \end{itemize}
+\resumeItemListStart
+\resumeItem{Mitacs Globalink Research Internship: fully funded international placement in Canada, 2026}
+\resumeItem{NUST SEECS Merit Scholarship (2024 to 2026) and Dean's Honor List, recognized 4 times}
+\resumeItem{Prime Minister Youth Laptop Scheme (2025): merit award received by only 12 out of 180 students}
+\resumeItem{3rd position in BISE Multan (FSc Pre-Engineering) among 70,000+ students; Intermediate Scholarship with 100\% fee waiver}
+\resumeItem{Registered Engineer, Pakistan Engineering Council}
+\resumeItemListEnd
+\vspace{-11pt}
+
+\section{Leadership}
+\resumeItemListStart
+\resumeItem{Outreach Director, Google Developer Groups on Campus NUST, 2024 to 2025 $|$ \href{https://drive.google.com/file/d/1fWGrFNHdwfPTjOMD7-6ki6HoCseRHnR6/view}{\underline{Certificate}}}
+\resumeItem{Millennium Fellow (UN Academic Impact and MCN): completed the fellowship project BreatheSafe $|$ \href{https://drive.google.com/file/d/1l0-tS35Gg2zSq--djjQ6pvWIRylC3p2x/view}{\underline{Certificate}}}
+\resumeItemListEnd
+\vspace{-11pt}
 
 \end{document}

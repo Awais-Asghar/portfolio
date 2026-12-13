@@ -1,11 +1,4 @@
-%-------------------------
-% Awais Asghar - AI Engineer resume
-% Jake's Resume template (https://github.com/jakegut/resume), adapted.
-% Recreated 2026-10-11 from the Overleaf PDF, with the public Gmail address.
-% Dates corrected 2026-11-06. His newer CV lives on Overleaf.
-% Build: tectonic Awais_Asghar_AI_Engineer.tex   (or pdflatex on Overleaf)
-%-------------------------
-
+% Awais Asghar, AI and Machine Learning Engineer resume. Self-contained: builds on Overleaf or with pdflatex.
 \documentclass[letterpaper,11pt]{article}
 
 \usepackage{latexsym}
@@ -19,6 +12,12 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
+\usepackage{needspace}
+% pdfLaTeX only, so the file also builds under XeTeX and Tectonic
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -26,21 +25,19 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% Adjust margins
-% 0.4in side margins, matching the original Overleaf version
+% Margins
 \addtolength{\oddsidemargin}{-0.6in}
 \addtolength{\evensidemargin}{-0.6in}
 \addtolength{\textwidth}{1.2in}
-\addtolength{\topmargin}{-.7in}
+\addtolength{\topmargin}{-0.7in}
 \addtolength{\textheight}{1.4in}
 
 \urlstyle{same}
 
 \raggedbottom
-\raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
+% Section formatting
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
@@ -55,18 +52,20 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \begin{tabularx}{0.98\textwidth}[t]{X@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabularx}\vspace{-7pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \needspace{4\baselineskip}\item
+    \begin{tabularx}{0.98\textwidth}{X@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabularx}\vspace{-7pt}
 }
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -75,159 +74,176 @@
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-\newcommand{\repo}[1]{\href{https://github.com/Awais-Asghar/#1}{\underline{Github Repo}}}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\setlist{itemsep=0pt}
 \begin{document}
 
-%----------HEADING----------
 \begin{center}
-    \textbf{\Huge Awais Asghar} \\ \vspace{3pt}
-    \small AI Engineer \\ \vspace{3pt}
+    \textbf{\Huge \scshape Awais Asghar} \\ \vspace{3pt}
+    \large AI and Machine Learning Engineer \\ \vspace{3pt}
     \small +1 250 507 9045 $|$ \href{mailto:awaisasghara786@gmail.com}{\underline{awaisasghara786@gmail.com}} $|$
+    \href{https://awais-asghar.vercel.app/}{\underline{Portfolio}} $|$
     \href{https://www.linkedin.com/in/awais--asghar}{\underline{LinkedIn}} $|$
-    \href{https://github.com/Awais-Asghar}{\underline{GitHub}} $|$
-    \href{https://awais-asghar.vercel.app}{\underline{Portfolio}}
+    \href{https://github.com/Awais-Asghar}{\underline{GitHub}}
 \end{center}
+\vspace{-6pt}
 
-%-----------INTERESTS-----------
-\section{Interests}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     Machine Learning, Deep Learning, Computer Vision, Generative AI, LLMs, RAG, Data Science, Agentic AI
-    }}
- \end{itemize}
+\section{Summary}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+Electrical engineer from NUST building deep learning, computer vision and LLM systems. Built a PyTorch detection system at the National Research Council of Canada that reached 98.5\% precision on planted test objects in telescope survey images, and compresses models to run on edge hardware.
+}}
+\end{itemize}
+\vspace{-11pt}
 
-%-----------EDUCATION-----------
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
-      {Bachelor of Engineering in Electrical Engineering}{Sept 2022 - June 2026}
-      \resumeItemListStart
-        \resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 - 2026}
-        \resumeItem{Senior Design Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+\resumeSubHeadingListStart
+\resumeSubheading
+{National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
+{BE Electrical Engineering $|$ \href{https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view}{\underline{Degree}} $|$ \href{https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view}{\underline{Transcript}}}{Sept 2022 to June 2026}
+\resumeItemListStart
+\resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 to 2026 \quad Dean's Honor List (4 times)}
+\resumeItem{Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA (Supervisor: Dr. Hammad M. Cheema)}
+\resumeItem{Coursework: Machine Learning, Deep Learning, Computer Vision, Parallel and Distributed Processing, Digital Signal Processing, Probability and Statistics, Linear Algebra, Data Structures and Algorithms}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-%-----------RESEARCH EXPERIENCE-----------
-\section{Research Experience}
-  \resumeSubHeadingListStart
+\section{Experience}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Mitacs Globalink Research Intern}{June 2026 to Oct 2026}
+{NRC Herzberg Astronomy and Astrophysics, with Dr. Sebastien Fabbro $|$ \href{https://drive.google.com/file/d/1WQQ6U7vV2BOpOPwYLpR1c911uR_AJmAa/view}{\underline{Award Letter}} $|$ \href{https://drive.google.com/file/d/16VagDWxlw2I0r-Jxf9JLty4mj5qz5dAT/view}{\underline{Certificate}}}{Victoria, BC, Canada}
+\resumeItemListStart
+\resumeItem{Built a deep learning system (PyTorch) that detects faint, icy objects in the outer solar system by spotting slow motion between telescope images taken hours apart, while stars stay fixed}
+\resumeItem{Built HDF5 data pipelines on the CANFAR science platform using data from the 29 TB CFHT CLASSY survey archive (data processed with GPUs, model training run as CPU jobs)}
+\resumeItem{Trained on synthetic objects injected into real images with real point spread functions, so the model learned from known answers and could be tested honestly}
+\resumeItem{Reached 98.5\% precision: 1,000 of 1,015 reported objects matched planted test objects}
+\resumeItem{Built an automatic stacked search that recovers half of planted slow movers down to magnitude 26 on a test field, against the survey's quoted limit of 26.25}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Mitacs Globalink Research Intern}{June 2026 - Oct 2026}
-      {NRC Herzberg Institute of Astrophysics}{Victoria, BC, Canada}
-      \resumeItemListStart
-        \resumeItem{Conduct applied ML and AI research on large-scale astrophysical datasets, contributing to model development, scientific computing workflows, and data analysis pipelines under Dr. Sebastien Fabbro}
-        \resumeItem{Carrying out end-to-end academic research: literature review, experiment design, result analysis, and scientific documentation}
-      \resumeItemListEnd
+\resumeSubheading
+{Chip Design Trainee Engineer}{Feb 2025 to May 2026}
+{NUST Chip Design Centre (NCDC), under Dr. Hammad M. Cheema $|$ \href{https://drive.google.com/file/d/17EuF3Bd4ZU8XQvqHsoAaCnHCkvGCVy8-/view}{\underline{Certificate}}}{Islamabad, Pakistan}
+\resumeItemListStart
+\resumeItem{Internship (June to Aug 2025): C/C++, digital logic design, RISC-V assembly and computer architecture; contributed to an ML-based hardware accelerator for image segmentation using an encoder-decoder architecture on FPGA}
+\resumeItem{Final year project hosted at NCDC (Sept 2025 to May 2026): INT8 U-Net accelerator for image segmentation on a Zynq-7020 FPGA (see Projects)}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Deep Learning Research Intern}{June 2024 - Aug 2024}
-      {Deep Learning Lab (DLL), NUST SEECS}{Islamabad, Pakistan}
-      \resumeItemListStart
-        \resumeItem{Built and evaluated CNN and transfer learning models in PyTorch and TensorFlow with GPU-accelerated training via CUDA, focused on performance benchmarking and model validation}
-      \resumeItemListEnd
+\resumeSubheading
+{Machine Learning Research Intern}{June 2024 to Aug 2024}
+{Deep Learning Lab, NUST SEECS, under Dr. Muhammad Jameel Nawaz $|$ \href{https://drive.google.com/file/d/1686xZ2IDu_2av3IPY8WNXfyQLGANAISU/view}{\underline{Certificate}}}{Islamabad, Pakistan}
+\resumeItemListStart
+\resumeItem{12-week AI and ML internship (deep neural networks, CNNs, image processing); capstone on training models with CUDA on GPUs}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Machine Learning Research Intern}{June 2024 - Aug 2024}
-      {HamsanTech, NSTP}{Islamabad, Pakistan}
-      \resumeItemListStart
-        \resumeItem{Built a multi-model skin cancer classification pipeline achieving 91\% accuracy and 0.963 AUC using an ensemble of XGBoost, AdaBoost, LightGBM, SVM, and Logistic Regression}
-        \resumeItem{Developed interactive Power BI and Tableau dashboards and ran Excel-based data cleaning and exploratory analysis on real industry datasets}
-      \resumeItemListEnd
+\resumeSubheading
+{AI and ML Research Intern}{June 2024 to Aug 2024}
+{Murabbi and Hamsan Tech, NSTP, under Dr. Nazia Perwaiz $|$ \href{https://drive.google.com/file/d/1yeL4FOqfRAlLYOW_Gt-sP6P088JXYRkT/view}{\underline{Certificate}}}{Islamabad, Pakistan}
+\resumeItemListStart
+\resumeItem{Capstone (SkinSense): classified malignant skin lesions from ISIC 2024 lesion data with a soft voting ensemble of Logistic Regression, XGBoost and LightGBM, reaching 0.963 AUC}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-  \resumeSubHeadingListEnd
+\section{Startup}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{CashFlow: Receipt Ingestion and Money Tracker} $|$ \emph{Founder and CEO $|$ Next.js, React, TypeScript, OCR} $|$ \href{https://usecashflow.vercel.app}{\underline{Live}}}{2026}
+\resumeItemListStart
+\resumeItem{Founded and built a money tracker web app (MVP) that reads receipt photos with OCR, extracts structured transactions, and keeps borrowed and lent money separate from income}
+\resumeItem{Next.js and Supabase (row level security), Tesseract.js in the browser, Groq models for receipts and voice}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-%-----------PROJECTS-----------
 \section{Selected Projects}
-    \resumeSubHeadingListStart
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{FPGA U-Net Accelerator (Thesis)} $|$ \emph{TensorFlow, SystemVerilog, Zybo Z7-20} $|$ \href{https://github.com/Awais-Asghar/Hardware-Accelerator-For-Image-Segmentation}{\underline{GitHub}}}{2025 to 2026}
+\resumeItemListStart
+\resumeItem{Designed, trained and compared five U-Net variants (8.66M down to 0.13M parameters) and selected a 0.54M-parameter model for the best accuracy to size trade-off}
+\resumeItem{The selected 0.54M-parameter model reaches 97.04\% pixel accuracy, 72\% mIoU and 0.79 F1 on 200 test images (floating point); its INT8 weights take 570 KB, 56x smaller than the 32 MB baseline}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{ML-Based Hardware Accelerator for Image Segmentation} $|$ \emph{Python, PyTorch, Vitis HLS, Vivado}}{2025 - 2026}
-          \resumeItemListStart
-            \resumeItem{Achieved 56x model compression to 570 KB with 97\% pixel accuracy at 2.72W power on a Zybo Z7-20 FPGA, covering the full pipeline from training and quantization to edge deployment}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{SureSend: Scam-Safe Payments} $|$ \emph{Next.js, Postgres, Groq, PayPal API} $|$ \href{https://github.com/Awais-Asghar/paypal-ai-hackathon}{\underline{GitHub}} $|$ \href{https://suresend-71bi.onrender.com}{\underline{Live Demo}}}{2026}
+\resumeItemListStart
+\resumeItem{Solo hackathon build: an AI agent reviews the suspicious message, screenshot or voicemail behind a payment; high-risk PayPal payments are held until a named family member confirms, and medium-risk ones are held for 24 hours}
+\resumeItem{Fixed red-flag rules set a minimum risk level the AI can raise but never lower; 52 Vitest tests}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{AI-Based Exam Generator (RAG)} $|$ \emph{Python, LangChain, Groq API, Llama 3.1} $|$ \repo{AI-Based-Exam-Paper-Generator-using-RAG}}{2025}
-          \resumeItemListStart
-            \resumeItem{Built an end-to-end RAG pipeline combining document ingestion, vector embeddings, semantic retrieval, and LLM-based question generation into a production-ready system}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{AI-Based Exam Generator (RAG)} $|$ \emph{LangChain, FAISS, Groq, Llama 3.1} $|$ \href{https://github.com/Awais-Asghar/AI-Based-Exam-Paper-Generator-using-RAG}{\underline{GitHub}}}{2025}
+\resumeItemListStart
+\resumeItem{Built a RAG pipeline that turns lecture slide PDFs into exam papers: PyMuPDF text extraction, recursive chunking, MiniLM sentence embeddings, a FAISS vector index and question generation with Llama 3.1 on Groq}
+\resumeItem{Added three difficulty levels and five question types, strict JSON output with format validation and automatic retry, and PDF export with an answer key}
+\resumeItem{Compared against a TF-IDF retrieval baseline with the same model: 25 of 25 questions grounded in the source slides against 23 of 25, by manual check}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{Lightweight U-Net for Driving Scene Segmentation} $|$ \emph{Python, PyTorch, OpenCV} $|$ \repo{Autonomous-Driving-Scene-Segmentation-with-U-Net}}{Dec 2025}
-          \resumeItemListStart
-            \resumeItem{Compressed a U-Net from 8.7M to 0.53M parameters while holding 72\% IoU, 80\% F1, and 96\% test accuracy on the CARLA simulator dataset; paper in progress}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Driving Scene Segmentation with U-Net} $|$ \emph{TensorFlow, OpenCV} $|$ \href{https://github.com/Awais-Asghar/Autonomous-Driving-Scene-Segmentation-with-U-Net}{\underline{GitHub}}}{2026}
+\resumeItemListStart
+\resumeItem{U-Net from scratch for 13-class segmentation of driving scenes: 98.58\% pixel accuracy, 0.86 mean IoU and 0.92 F1 on the CARLA test set}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{Real-Time Fabric Defect Detection} $|$ \emph{Python, OpenCV, NumPy, Jetson Nano} $|$ \repo{Real-Time-Fabric-Defect-Detection-on-Jetson-Nano}}{Dec 2025}
-          \resumeItemListStart
-            \resumeItem{Built a classical computer vision pipeline (GLCM, FFT, Gabor filters, IoU-based fusion) for interpretable, low-power defect localization on edge hardware, with no deep learning required; paper in progress}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{TechStore Support Chatbot} $|$ \emph{Node.js, Vercel, Groq} $|$ \href{https://github.com/Awais-Asghar/TechStore-Chatbot}{\underline{GitHub}}}{2026}
+\resumeItemListStart
+\resumeItem{Built an English and Roman Urdu support chatbot that answers from the store's live WooCommerce product data}
+\resumeItemListEnd
 
-      \resumeProjectHeading
-          {\textbf{RecycleVision: Automated Waste Classification} $|$ \emph{TensorFlow, Keras, EfficientNetB0} $|$ \repo{RecycleVision-Automated-Waste-Classification-using-EfficientlNet}}{Nov 2025}
-          \resumeItemListStart
-            \resumeItem{Trained an EfficientNetB0 transfer learning model reaching 92.9\% test accuracy and a 0.93 macro F1 score across multiple waste categories}
-          \resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Real-Time Fabric Defect Detection} $|$ \emph{Python, OpenCV, Jetson Orin Nano} $|$ \href{https://github.com/Awais-Asghar/Real-Time-Fabric-Defect-Detection-on-Jetson-Nano}{\underline{GitHub}}}{Dec 2025}
+\resumeItemListStart
+\resumeItem{Team of four: studied six classical detectors and fused the three strongest with IoU-based box merging; no training data needed}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-11pt}
 
-      \resumeProjectHeading
-          {\textbf{SkinSense: Multi-Model Skin Cancer Classifier} $|$ \emph{Scikit-learn, XGBoost, PyTorch} $|$ \repo{SkinSense-Multi-Model-Skin-Cancer-Classifier}}{2024}
-          \resumeItemListStart
-            \resumeItem{Built an ensemble classification pipeline achieving 91\% accuracy and 0.963 AUC for single-image RGB skin cancer detection}
-          \resumeItemListEnd
-
-    \resumeSubHeadingListEnd
-
-%-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Machine Learning \& AI}{: Python, TensorFlow, PyTorch, Keras, Scikit-learn, NumPy, Pandas, OpenCV, SciPy, CUDA} \\
-     \textbf{LLMs \& RAG}{: LangChain, Groq API, Llama 3.1, Vector Databases, Retrieval-Augmented Generation, Prompt Engineering} \\
-     \textbf{Data Analysis \& Visualization}{: Excel, Power BI, Tableau, Matplotlib, Seaborn} \\
-     \textbf{Tools \& Platforms}{: Git/GitHub, Linux, Jupyter Notebook, Google Colab, VS Code, Kaggle, LaTeX}
-    }}
- \end{itemize}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{Machine learning}{: Python, C / C++, PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, NumPy, Pandas, OpenCV, SciPy, CUDA} \\
+\textbf{LLMs and RAG}{: LLMs, Prompt engineering, Structured output (JSON), RAG, Advanced RAG, HyDE, Multi-Query, CRAG, Self-RAG, Hybrid search, Reranking, Groq API, Llama 3, Qdrant, FAISS, Embeddings, Semantic search, BM25, Chunking strategies} \\
+\textbf{Fine-tuning and frameworks}{: LoRA, QLoRA, PEFT, Embedding fine-tuning, Contrastive learning, Unsloth, Hugging Face Transformers, Hugging Face Hub, LangChain (LCEL), LangGraph, CrewAI, Sentence-Transformers, RAGAS, DeepEval} \\
+\textbf{Evaluation and MLOps}{: RAG evaluation, LLM-as-a-judge, LangFuse, Tracing, Latency and cost monitoring, CI/CD, GitHub Actions, Docker, GitHub Container Registry, Secrets management, Model deployment, Hugging Face Spaces, Vercel, Render} \\
+\textbf{Backend and data}{: FastAPI, REST APIs, Pydantic, Async programming, pytest, Node.js, TypeScript, JavaScript, Next.js, React, Supabase, PostgreSQL, MySQL, SQL Server} \\
+\textbf{Tools}{: HDF5, CANFAR, Power BI, Tableau, Excel, Matplotlib, Seaborn, Git / GitHub, Linux, Jupyter, LaTeX} \\
+\textbf{Edge AI \& Hardware}{: Quantization, Model compression, Jetson, FPGA (Vivado, SystemVerilog)}
+}}
+\end{itemize}
+\vspace{-11pt}
 
-%-----------PUBLICATIONS-----------
-\section{Publications (In Progress)}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Design of a Novel Lightweight U-Net Architecture for Efficient Semantic Segmentation:} based on FYP and autonomous driving segmentation research at NUST SEECS \\
-     \textbf{Real-Time Fabric Defect Detection on Edge Devices Using Classical Computer Vision:} multi-method pipeline deployed on Jetson Nano
-    }}
- \end{itemize}
+\section{Publications (In Preparation)}
+\resumeItemListStart
+\resumeItem{\textbf{A. Asghar}, M. Haris, ``Design of a Novel Lightweight U-Net Architecture for Efficient Semantic Segmentation''}
+\resumeItem{\textbf{A. Asghar}, ``Real-Time Fabric Defect Detection on Edge Devices Using Classical Computer Vision''}
+\resumeItemListEnd
+\vspace{-11pt}
 
-%-----------CERTIFICATIONS-----------
-\section{Certifications and Relevant Coursework}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Machine Learning Specialization} (3-Course Series), deeplearning.ai: supervised ML, advanced learning algorithms, unsupervised learning, reinforcement learning \\
-     \textbf{Deep Learning Specialization} (5-Course Series), deeplearning.ai: neural networks, hyperparameter tuning, CNNs, RNNs, LSTMs, sequence modeling, NLP \\
-     \textbf{Deep Learning Course Series}, MIT 6.S191: computer vision, generative modeling, transformers, LLMs, deep reinforcement learning, AI in biology \\
-     \textbf{NUST Coursework}: Machine Learning, Deep Learning, Computer Vision, Linear Algebra, Calculus, Digital Signal Processing, Signals and Systems
-    }}
- \end{itemize}
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+Machine Learning Specialization (3 courses), DeepLearning.AI; Deep Learning Specialization (5 courses), DeepLearning.AI; Introduction to Deep Learning (6.S191), MIT
+}}
+\end{itemize}
+\vspace{-11pt}
 
-%-----------HONORS-----------
 \section{Honors and Achievements}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \begin{itemize}[leftmargin=0.15in]
-       \item Mitacs Globalink Research Internship: fully funded international placement at NRC Herzberg, Canada (June to Oct 2026)
-       \item Millennium Fellow: selected among the top 4\% globally by the UN Academic Impact and Millennium Campus Network
-       \item NUST SEECS Merit Scholarship, 2024 - 2026
-       \item Dean's Honor List: recognized 4 times for outstanding academic performance
-       \item Prime Minister Youth Laptop Scheme, 2025, awarded for academic excellence
-       \item 3rd place, BISE Multan Pre-Engineering, among 70,000+ students
-       \item Intermediate Scholarship: 100\% fee waiver based on exceptional academic performance
-     \end{itemize}
-    }}
- \end{itemize}
+\resumeItemListStart
+\resumeItem{Mitacs Globalink Research Internship: fully funded international placement in Canada, 2026}
+\resumeItem{NUST SEECS Merit Scholarship (2024 to 2026) and Dean's Honor List, recognized 4 times}
+\resumeItem{Prime Minister Youth Laptop Scheme (2025): merit award received by only 12 out of 180 students}
+\resumeItem{3rd position in BISE Multan (FSc Pre-Engineering) among 70,000+ students; Intermediate Scholarship with 100\% fee waiver}
+\resumeItem{Registered Engineer, Pakistan Engineering Council}
+\resumeItemListEnd
+\vspace{-11pt}
+
+\section{Leadership}
+\resumeItemListStart
+\resumeItem{Outreach Director, Google Developer Groups on Campus NUST, 2024 to 2025 $|$ \href{https://drive.google.com/file/d/1fWGrFNHdwfPTjOMD7-6ki6HoCseRHnR6/view}{\underline{Certificate}}}
+\resumeItem{Millennium Fellow (UN Academic Impact and MCN): completed the fellowship project BreatheSafe $|$ \href{https://drive.google.com/file/d/1l0-tS35Gg2zSq--djjQ6pvWIRylC3p2x/view}{\underline{Certificate}}}
+\resumeItemListEnd
+\vspace{-11pt}
 
 \end{document}

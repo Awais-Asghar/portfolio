@@ -26,15 +26,21 @@ export const profile = {
   resumes: [
     {
       id: "ai",
-      label: "AI Engineer resume",
+      label: "AI / ML Engineer resume",
       file: "/resume/Awais_Asghar_AI_Engineer.pdf",
       note: "Machine learning, computer vision and LLM work. Best for AI and research roles.",
     },
     {
+      id: "embedded",
+      label: "Embedded Systems resume",
+      file: "/resume/Awais_Asghar_Embedded_Systems.pdf",
+      note: "Microcontrollers, sensors, control and firmware. Best for embedded and IoT roles.",
+    },
+    {
       id: "hardware",
-      label: "Hardware / EE resume",
+      label: "FPGA / Hardware resume",
       file: "/resume/Awais_Asghar_Hardware.pdf",
-      note: "FPGA, RTL and embedded systems work. Best for hardware and chip design roles.",
+      note: "SystemVerilog, RISC-V and accelerators. Best for FPGA and chip design roles.",
     },
   ],
   openTo: [
