@@ -4,8 +4,12 @@ import { categoryById } from "./categories";
 // Public-safe "problem and how it was built" notes per project slug. This file is public
 // and anything in it can be drawn out of the bot, so no private-repo code or review remarks.
 import projectNotes from "./project-notes.json";
+// More public facts for the featured projects and CashFlow, sent only when the visitor asks for everything.
+import projectDetails from "./project-details.json";
 
 const notes: Record<string, string> = projectNotes;
+const details: Record<string, string> = projectDetails;
+const WANTS_ALL = /everything|full detail|in detail|more detail|tell me more/i;
 
 /**
  * Builds the system prompt for the "Ask about Awais" assistant from the same
@@ -129,7 +133,7 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
   const extra = [...detailed]
     .filter(([slug, score]) => score === top && notes[slug])
     .slice(0, 2)
-    .map(([slug]) => `### ${slug}\n${notes[slug]}`)
+    .map(([slug]) => `### ${slug}\n${notes[slug]}${WANTS_ALL.test(focus) && details[slug] ? ` ${details[slug]}` : ""}`)
     .join("\n\n");
 
   return `You are the assistant on ${profile.name}'s portfolio website (${siteUrl}). Visitors are recruiters, engineers, professors and collaborators. Answer questions about Awais accurately and help visitors get in touch with him.
