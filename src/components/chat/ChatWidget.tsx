@@ -456,47 +456,50 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                 "md:inset-auto md:bottom-7 md:right-7 md:h-[min(640px,calc(100vh-56px))] md:w-[400px] md:rounded-xl md:border md:border-rule md:shadow-card",
             )}
           >
-            <header className="flex items-center justify-between border-b border-rule px-3 py-2.5">
-              {info ? (
-                <button
-                  type="button"
-                  onClick={() => setInfo(false)}
-                  className="flex h-10 items-center gap-3 rounded-full px-3 text-sm font-medium hover:bg-paper-2"
-                >
-                  <ArrowLeft size={18} aria-hidden />
-                  Contact info
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setInfo(true)}
-                  title="View profile"
-                  className="flex items-center gap-3 rounded-full pr-4 text-left hover:bg-paper-2"
-                >
-                  <BotLogo />
-                  <span>
-                    <span className="block text-sm font-medium leading-none">AI Assistant</span>
-                    <span className="mt-1 block text-xs text-muted">{status}</span>
-                  </span>
-                </button>
-              )}
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-rule px-3 text-xs font-medium text-ink hover:bg-paper-2"
-                >
-                  <Trash2 size={13} aria-hidden />
-                  Clear chat
-                </button>
-                <button
-                  type="button"
-                  onClick={close}
-                  aria-label="Close chat"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-paper-2 hover:text-ink"
-                >
-                  <X size={16} />
-                </button>
+            {/* Same centred column as the messages; the rule under it still spans the window. */}
+            <header className="border-b border-rule">
+              <div className={cn("flex items-center justify-between px-3 py-2.5", standalone && "mx-auto w-full max-w-3xl px-4")}>
+                {info ? (
+                  <button
+                    type="button"
+                    onClick={() => setInfo(false)}
+                    className="flex h-10 items-center gap-3 rounded-full px-3 text-sm font-medium hover:bg-paper-2"
+                  >
+                    <ArrowLeft size={18} aria-hidden />
+                    Contact info
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setInfo(true)}
+                    title="View profile"
+                    className="flex items-center gap-3 rounded-full pr-4 text-left hover:bg-paper-2"
+                  >
+                    <BotLogo />
+                    <span>
+                      <span className="block text-sm font-medium leading-none">AI Assistant</span>
+                      <span className="mt-1 block text-xs text-muted">{status}</span>
+                    </span>
+                  </button>
+                )}
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={reset}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-rule px-3 text-xs font-medium text-ink hover:bg-paper-2"
+                  >
+                    <Trash2 size={13} aria-hidden />
+                    Clear chat
+                  </button>
+                  <button
+                    type="button"
+                    onClick={close}
+                    aria-label="Close chat"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-paper-2 hover:text-ink"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
               </div>
             </header>
 

@@ -4,7 +4,8 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { profile } from "@/data/profile";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  // 2027 a few days early (Awais). Pre-built pages keep the build year until the next deploy.
+  const year = Math.max(2027, new Date().getFullYear());
   return (
     <footer className="mt-24 border-t border-rule">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
