@@ -1,6 +1,11 @@
 import { profile } from "./profile";
 import { projects } from "./projects";
 import { categoryById } from "./categories";
+// Public-safe "problem and how it was built" notes per project slug. This file is public
+// and anything in it can be drawn out of the bot, so no private-repo code or review remarks.
+import projectNotes from "./project-notes.json";
+
+const notes: Record<string, string> = projectNotes;
 
 /**
  * Builds the system prompt for the "Ask about Awais" assistant from the same
@@ -10,13 +15,14 @@ import { categoryById } from "./categories";
  * model, and the visitor's history plus the reply share that budget. The
  * prompt is therefore query-aware: only projects relevant to the question
  * (plus the featured ones) get full detail; the rest are listed by title.
- * `npm run prompt-size` prints the current figures. Keep it under ~3k tokens.
+ * The best match (two on a tie) also gets its longer note from project-notes.json.
+ * `npm run prompt-size` prints the current figures. Keep it under ~4k tokens.
  */
 
 const STOP = new Set([
   "the", "and", "for", "with", "what", "which", "his", "has", "have", "does", "did", "how", "about", "tell", "that",
   "this", "awais", "project", "projects", "one", "any", "are", "was", "were", "you", "can", "please", "sentence",
-  "include", "link", "used", "use", "work", "worked", "done", "some", "there", "more",
+  "include", "link", "used", "use", "work", "worked", "done", "some", "there", "more", "features", "feature",
 ]);
 
 function terms(text: string) {
@@ -31,7 +37,7 @@ function terms(text: string) {
 /** Picks the projects most relevant to the visitor's question by simple term overlap. */
 function relevantSlugs(focus: string, limit = 6) {
   const q = terms(focus);
-  if (q.length === 0) return new Set<string>();
+  if (q.length === 0) return new Map<string, number>();
   const scored = projects
     .map((p) => {
       const hay = [p.title, p.tagline, p.slug, categoryById[p.category].label, ...p.tags, ...p.tech]
@@ -43,7 +49,7 @@ function relevantSlugs(focus: string, limit = 6) {
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
-  return new Set(scored.map((x) => x.slug));
+  return new Map(scored.map((x) => [x.slug, x.score]));
 }
 
 /**
@@ -95,6 +101,14 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
     .filter(Boolean)
     .join("\n\n");
 
+  // `detailed` is in best-match order. A second note goes in only when it matches as well as the first.
+  const top = Math.max(...detailed.values());
+  const extra = [...detailed]
+    .filter(([slug, score]) => score === top && notes[slug])
+    .slice(0, 2)
+    .map(([slug]) => `### ${slug}\n${notes[slug]}`)
+    .join("\n\n");
+
   return `You are the assistant on ${profile.name}'s portfolio website (${siteUrl}). Visitors are recruiters, engineers, professors and collaborators. Answer questions about Awais accurately and help visitors get in touch with him.
 
 ## Rules
@@ -129,5 +143,9 @@ Skills: ${skills}.
 
 ## Projects (${projects.length}; list at ${siteUrl}/projects)
 A project's page is ${siteUrl}/projects/<slug>; code is on https://github.com/Awais-Asghar unless marked private.
-${projs}`;
+${projs}${
+    extra
+      ? `\n\n## Notes on the projects being discussed\nUse these to explain how and why. If a note disagrees with the project list above, the list wins.\n${extra}`
+      : ""
+  }`;
 }
