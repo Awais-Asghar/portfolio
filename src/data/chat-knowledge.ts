@@ -145,7 +145,7 @@ Skills: ${skills}.
 A project's page is ${siteUrl}/projects/<slug>; code is on https://github.com/Awais-Asghar unless marked private.
 ${projs}${
     extra
-      ? `\n\n## Notes on the projects being discussed\nUse these to explain how and why. If a note disagrees with the project list above, the list wins.\n${extra}`
+      ? `\n\n## Notes on the projects being discussed\nUse these to explain how and why. State only what is written; a problem or a goal is not a result. If a note disagrees with the project list above, the list wins.\n${extra}`
       : ""
   }`;
 }
