@@ -445,7 +445,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Groq", "Gemini", "PayPal API", "Drizzle", "Render", "Vitest"],
     year: 2026,
     featured: 2,
-    live: "https://suresend-71bi.onrender.com/judge",
     metrics: [
       { value: "0", label: "direct AI access to payments" },
       { value: "3", label: "guided demo scenarios" },

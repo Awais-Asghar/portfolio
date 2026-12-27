@@ -241,6 +241,7 @@ Local: copy `.env.example` → `.env.local` (none exists on this machine). Produ
 - **2026-12-13** Line length (supersedes the full-width rule above): he does not want body text stretched across the page, nor an empty right half. Headings stay on one line; body text is kept to roughly 50-80 characters (Baymard: 50-75); Experience and Education are date | text | document links columns, About is a lead plus three short columns.
 - **2026-12-13** Hero stat restored at his request as "8 project areas" (count of `categories`); not "research areas" because Startups and Embedded are not research.
 - **2026-12-13** Honors moved under the degrees they belong to (Education); `profile.honors` no longer exists and section 06 is Publications only. Document column in Experience/Education appears from `xl` (1280px); below that the links sit under the text. Hero headline is one step smaller between 1024 and 1279px.
+- **2026-12-27** SureSend `live` link removed from `projects.ts` at Awais's request: the Render demo is offline (503). Restore it only after the demo answers again.
 
 ## 10b. Resumes
 
