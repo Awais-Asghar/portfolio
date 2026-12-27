@@ -149,7 +149,7 @@ const profileLinks = [
 /** The assistant's contact page, opened from the header the way a chat app does it. */
 function Profile({ status, wide }: { status: string; wide: boolean }) {
   return (
-    <div className="absolute inset-0 overflow-y-auto bg-paper-2">
+    <div className="absolute inset-0 overflow-y-auto bg-paper-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <div className={cn("space-y-3 pb-6", wide && "mx-auto max-w-3xl")}>
         <div className="flex flex-col items-center border-b border-rule bg-paper px-4 py-8">
           <BotLogo size={128} />
@@ -502,8 +502,8 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
 
             <div className="relative flex min-h-0 flex-1 flex-col bg-paper-2">
               <div inert={info} className="flex min-h-0 flex-1 flex-col">
-            {/* The width limit sits inside, so the scrollbar is at the window edge, not mid-page. */}
-            <div ref={listRef} className="flex-1 overflow-y-auto">
+            {/* No visible scrollbar. The width limit sits inside, so the wheel also scrolls over the side margins. */}
+            <div ref={listRef} className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div className={cn("space-y-3 px-4 py-4", standalone && "mx-auto w-full max-w-3xl")}>
                 {messages.map((m) => (
                   <Bubble key={m.id} msg={m} streaming={busy && m.role === "assistant" && m === messages[messages.length - 1]} />
