@@ -250,6 +250,7 @@ Local: copy `.env.example` → `.env.local` (none exists on this machine). Produ
 - Build: `pdflatex` (in WSL on this machine) or Overleaf, two passes; check the log for "Overfull" and that each stays at two pages. Copy the PDF to both `resume/<dir>/` and `public/resume/`.
 - **No in-progress publications** (no papers section, no "manuscript in preparation") on the served resumes (Awais, 2026-12-13). The site's Publications section was not part of that request. He also rejected the AI summary line about the NRC 98.5% result plus compressing models for edge hardware.
 - Rewritten 2026-12-26 with fuller descriptions and new summaries. The three PDFs match the job-application CVs in `C:\Projects\CV\Industry\`. The embedded resume covers embedded projects only and includes the smart energy monitor (voltage and firmware only). The AI resume links the SureSend demo video.
+- Revised 2026-12-27 at Awais's request: Education follows the summary; no core-skills line in the summary; projects list their features with no team or hackathon wording; no duplicate segmentation project.
 - Resumes shorten some experiences to fit two pages. The full text is kept in `C:\Projects\PROJECTS_KNOWLEDGE_BASE.md` section 45 (and the CV master): shorten only in the resume, never there.
 
 ## 11. Backlog / ideas

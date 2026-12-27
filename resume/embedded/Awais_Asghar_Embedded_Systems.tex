@@ -89,12 +89,22 @@
 \section{Summary}
 \begin{itemize}[leftmargin=0.15in, label={}]
 \small{\item{
-Engineer specializing in \textbf{microcontroller firmware}, \textbf{sensor interfacing} and \textbf{real-time control}. Writes C and C++ for STM32, ESP32, ATmega328P and Arduino, from sensor reading and RTOS threads to motor control and cloud upload, and runs computer vision on NVIDIA Jetson. Electrical engineering graduate of NUST.
-
-\vspace{3pt}
-\textbf{Core skills:} C, C++, Embedded C, STM32, ESP32, ATmega328P, FreeRTOS, Mbed OS, UART, I2C, ADC, PWM, PID control, motor and relay control
+Electrical engineering graduate of NUST specializing in \textbf{microcontroller firmware}, \textbf{sensor interfacing} and \textbf{real-time control}. I write C and C++ for STM32, ESP32, ATmega328P and Arduino, from sensor reading and RTOS threads to motor control and cloud upload, and I run computer vision on NVIDIA Jetson. I solve real problems and turn ideas into working hardware.
 }}
 \end{itemize}
+\vspace{-11pt}
+
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
+{BE Electrical Engineering $|$ \href{https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view}{\underline{Degree}} $|$ \href{https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view}{\underline{Transcript}}}{Sept 2022 to June 2026}
+\resumeItemListStart
+\resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 to 2026 \quad Dean's Honor List (4 times)}
+\resumeItem{Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA}
+\resumeItem{Coursework: Embedded System Design, Microprocessor Systems, Digital System Design, Digital Signal Processing, Signals and Systems, Electronic Circuit Design, Control Systems, Communication Systems}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
 \vspace{-11pt}
 
 \section{Experience}
@@ -104,7 +114,7 @@ Engineer specializing in \textbf{microcontroller firmware}, \textbf{sensor inter
 {National Research Council of Canada, with Dr. Sebastien Fabbro $|$ \href{https://drive.google.com/file/d/1WQQ6U7vV2BOpOPwYLpR1c911uR_AJmAa/view}{\underline{Award Letter}} $|$ \href{https://drive.google.com/file/d/16VagDWxlw2I0r-Jxf9JLty4mj5qz5dAT/view}{\underline{Certificate}}}{Victoria, BC, Canada}
 \resumeItemListStart
 \resumeItem{Built a PyTorch system that finds faint objects beyond Neptune in telescope images: 98.5\% precision, with 1,000 of 1,015 reported objects matching planted test objects}
-\resumeItem{Extended the team's HDF5 data pipeline on the CANFAR computing platform, using data from the 29 TB CFHT CLASSY survey archive}
+\resumeItem{Extended the HDF5 data pipeline on the CANFAR computing platform, using data from the 29 TB CFHT CLASSY survey archive}
 \resumeItem{Traced a data fault to a placeholder timestamp in the image header that gave every frame the same time, and switched to the correct header field}
 \resumeItemListEnd
 
@@ -138,58 +148,65 @@ Engineer specializing in \textbf{microcontroller firmware}, \textbf{sensor inter
 \resumeProjectHeading
 {\textbf{Smart Energy Monitor} $|$ \emph{STM32F746, ESP32, C++, Mbed OS, FreeRTOS}}{Dec 2025}
 \resumeItemListStart
-\resumeItem{Team of four, responsible for the STM32 firmware: a high-priority thread samples mains voltage from a ZMPT101B sensor, removes the DC offset and computes RMS over 400 samples}
-\resumeItem{Passed readings between the ADC and UART threads through a mutex and sent framed packets to the ESP32 once a second at 115200 baud}
-\resumeItem{On the ESP32, three FreeRTOS tasks across both cores parse the packets and upload readings to Firebase}
+\resumeItem{Monitors mains voltage on an STM32F746 Discovery board and sends the readings to the cloud through an ESP32}
+\resumeItem{Wrote the STM32 firmware in Mbed OS C++: a high-priority thread samples a ZMPT101B sensor, removes the DC offset and computes RMS voltage over 400 samples}
+\resumeItem{Passes readings between the ADC and UART threads through a mutex and sends framed packets to the ESP32 once a second at 115200 baud}
+\resumeItem{On the ESP32, three FreeRTOS tasks across both cores parse the packets, process the readings and upload them to Firebase every 5 seconds}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Automated Egg Incubator} $|$ \emph{ATmega328P, Embedded C} $|$ \href{https://github.com/Awais-Asghar/Fully-Automated-Egg-Incubator}{\underline{GitHub}}}{June 2024}
 \resumeItemListStart
-\resumeItem{Team of three: built the incubator around a standalone ATmega328P with a 16 MHz crystal and 7805 regulator, reading DS18B20 and DHT11 sensors}
-\resumeItem{Programmed egg turning with a stepper motor and A4988 driver, relay-based humidity control, out-of-range buzzer alarms and a 16x2 LCD status display}
-\resumeItem{Added a hatch mode that stops turning and raises the humidity threshold; a pigeon egg hatched in the finished incubator}
+\resumeItem{Runs the whole incubator from a standalone ATmega328P with its own 16 MHz crystal and 7805 regulator}
+\resumeItem{Reads DS18B20 and DHT11 sensors, applies a calibration offset and shows temperature and humidity on a 16x2 LCD}
+\resumeItem{Turns the eggs about once an hour with a stepper motor and A4988 driver, controls humidity through a relay and sounds a buzzer on out-of-range readings}
+\resumeItem{Hatch mode stops turning and raises the humidity threshold, and calibration mode runs sensors and alarms without turning; a pigeon egg hatched in the finished unit}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Air Quality Monitoring Node} $|$ \emph{Arduino UNO, C++, PMS5003, BMP280} $|$ \href{https://github.com/Awais-Asghar/Crowd-Sourced-AQI-Monitoring-System}{\underline{GitHub}}}{Nov 2024}
 \resumeItemListStart
-\resumeItem{Team of three: interfaced MQ-2, MQ-135 and MQ-7 gas sensors on the ADC, a PMS5003 particle sensor over serial, a BMP280 over I2C and a DHT11}
-\resumeItem{Calibrated the gas sensors at start-up, validated PMS5003 frames by checksum and computed the US EPA Air Quality Index on the device}
+\resumeItem{Measures air quality with MQ-2, MQ-135 and MQ-7 gas sensors, a PMS5003 particle sensor on serial, a BMP280 on I2C and a DHT11}
+\resumeItem{Calibrates each gas sensor at start-up and converts readings to concentrations with MQUnifiedsensor curves}
+\resumeItem{Validates each 32-byte PMS5003 frame by checksum, computes the US EPA Air Quality Index on the device and shows it on a 16x2 LCD and serial port}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{PID Ball Balancing System} $|$ \emph{Arduino UNO, C/C++, HC-SR04, SG90} $|$ \href{https://github.com/Awais-Asghar/PID-Controlled-One-Axis-Ball-Balancing-System}{\underline{GitHub}}}{2025}
 \resumeItemListStart
-\resumeItem{Team of four: closed the loop from an ultrasonic distance sensor to a servo-driven beam with a PID controller that holds the ball at a set point}
-\resumeItem{Added live tuning of Kp, Ki and Kd over serial, output limiting, out-of-range handling and a stability hold that levels the beam once the ball settles}
+\resumeItem{Holds a ball at a set point on a beam: an HC-SR04 measures its position and a PID controller drives an SG90 servo}
+\resumeItem{Tunes Kp, Ki and Kd live over serial commands and plots the response in the Arduino Serial Plotter}
+\resumeItem{Limits the servo output, handles out-of-range echoes, levels the beam inside a dead band once the ball settles and recovers from disturbances}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Fabric Defect Detection} $|$ \emph{Python, OpenCV, NVIDIA Jetson} $|$ \href{https://github.com/Awais-Asghar/Real-Time-Fabric-Defect-Detection-on-Jetson-Nano}{\underline{GitHub}}}{Dec 2025}
 \resumeItemListStart
-\resumeItem{Team of four: built a live 640x480 USB camera hole detector for the Jetson with on-screen defect count and frame rate}
-\resumeItem{Detects holes and line defects with classical computer vision, so no training data or labels are needed}
+\resumeItem{Live hole detector for the Jetson on a 640x480 USB camera: learns the cloth colour over 60 frames and filters blobs by area, aspect ratio, circularity, colour and solidity}
+\resumeItem{Shows defect count and frame rate, with live threshold keys; classical vision, so no training data is needed}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Electricity Theft Detection} $|$ \emph{Arduino UNO, ACS712, Relay, Proteus} $|$ \href{https://github.com/Awais-Asghar/IoT-Based-Electricity-Theft-Detection}{\underline{GitHub}}}{2024}
 \resumeItemListStart
-\resumeItem{Samples two ACS712 current sensors on the same line, converts the peak readings to RMS and compares them}
-\resumeItem{Above a threshold, latches a relay to cut the supply and raises LCD and buzzer alarms; simulated in Proteus}
+\resumeItem{Detects line tapping by comparing current near the supply and at the consumer with two ACS712 sensors}
+\resumeItem{Samples both sensors 500 times for the peaks, converts to RMS current and compares against a threshold}
+\resumeItem{On theft, latches a relay to cut the supply and raises LCD and buzzer alarms until reset; simulated in Proteus}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Smart Health Tracking System} $|$ \emph{Arduino, AD8232, MAX30100, MPU6050} $|$ \href{https://github.com/Awais-Asghar/Smart-Health-Tracking-System}{\underline{GitHub}}}{2024}
 \resumeItemListStart
-\resumeItem{Course prototype by a team of three: ECG, pulse oximeter, temperature and motion sensors over analog, one-wire and I2C, with a fall alert, LCD and serial output}
+\resumeItem{Vital sign prototype with ECG (AD8232), heart rate and SpO2 (MAX30100), temperature (DS18B20) and motion (MPU6050) sensors on one Arduino}
+\resumeItem{Interfaces the sensors over analog, one-wire and I2C, raises a threshold-based fall alert and reports on a 16x2 LCD and serial port}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Autonomous Robots} $|$ \emph{Arduino UNO, L298N, HC-SR04, IR} $|$ \href{https://github.com/Awais-Asghar/Human-Following-Robot}{\underline{GitHub (follower)}}}{2024}
 \resumeItemListStart
-\resumeItem{Obstacle avoiding: reads an HC-SR04, then stops, reverses and turns when an object is closer than 15 cm}
-\resumeItem{Line following: steers a four-wheel differential drive from two IR sensors with PWM speed control; human following uses three IR sensors}
+\resumeItem{Obstacle avoiding: reads an HC-SR04 and, when an object is closer than 15 cm, stops, reverses and turns}
+\resumeItem{Line following: steers a four-wheel differential drive from two IR sensors with PWM speed control}
+\resumeItem{Human following: three IR sensors choose forward, left, right or stop through an L298N motor driver}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \vspace{-11pt}
@@ -203,19 +220,6 @@ Engineer specializing in \textbf{microcontroller firmware}, \textbf{sensor inter
 \textbf{Tools}{: Proteus, PSpice, NI Multisim, LabVIEW, IAR Workbench, Atmel Studio, Arduino IDE, Mission Planner / ArduPilot, Git, Linux, LaTeX}
 }}
 \end{itemize}
-\vspace{-11pt}
-
-\section{Education}
-\resumeSubHeadingListStart
-\resumeSubheading
-{National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
-{BE Electrical Engineering $|$ \href{https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view}{\underline{Degree}} $|$ \href{https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view}{\underline{Transcript}}}{Sept 2022 to June 2026}
-\resumeItemListStart
-\resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 to 2026 \quad Dean's Honor List (4 times)}
-\resumeItem{Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA}
-\resumeItem{Coursework: Embedded System Design, Microprocessor Systems, Digital System Design, Digital Signal Processing, Signals and Systems, Electronic Circuit Design, Control Systems, Communication Systems}
-\resumeItemListEnd
-\resumeSubHeadingListEnd
 \vspace{-11pt}
 
 \section{Certifications}

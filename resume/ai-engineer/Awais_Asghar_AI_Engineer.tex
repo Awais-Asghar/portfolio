@@ -89,12 +89,22 @@
 \section{Summary}
 \begin{itemize}[leftmargin=0.15in, label={}]
 \small{\item{
-Engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG and AI agents)} and \textbf{deep learning model compression}. Builds systems end to end, from data preparation and training to evaluation and deployment. Research experience at the National Research Council of Canada; founder of CashFlow, a live AI money tracker.
-
-\vspace{3pt}
-\textbf{Core skills:} Python, PyTorch, TensorFlow, image segmentation and classification, RAG, LLM agents, FAISS, LangChain, Groq API, INT8 quantization, TypeScript, Next.js, PostgreSQL
+AI engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG and AI agents)} and \textbf{deep learning model compression}, with research experience at the National Research Council of Canada. I build systems end to end, from data preparation and model training through evaluation to deployment. I solve real problems and turn ideas into working products.
 }}
 \end{itemize}
+\vspace{-11pt}
+
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
+{BE Electrical Engineering $|$ \href{https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view}{\underline{Degree}} $|$ \href{https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view}{\underline{Transcript}}}{Sept 2022 to June 2026}
+\resumeItemListStart
+\resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 to 2026 \quad Dean's Honor List (4 times)}
+\resumeItem{Thesis: ML-Based Hardware Accelerator for Real-Time Image Segmentation on FPGA}
+\resumeItem{Coursework: Machine Learning, Deep Learning, Computer Vision, Parallel and Distributed Processing, Digital Signal Processing, Probability and Statistics, Linear Algebra}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
 \vspace{-11pt}
 
 \section{Experience}
@@ -103,18 +113,20 @@ Engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG
 {Mitacs Globalink Research Intern}{June 2026 to Oct 2026}
 {National Research Council of Canada, with Dr. Sebastien Fabbro $|$ \href{https://drive.google.com/file/d/1WQQ6U7vV2BOpOPwYLpR1c911uR_AJmAa/view}{\underline{Award Letter}} $|$ \href{https://drive.google.com/file/d/16VagDWxlw2I0r-Jxf9JLty4mj5qz5dAT/view}{\underline{Certificate}}}{Victoria, BC, Canada}
 \resumeItemListStart
-\resumeItem{Built a PyTorch system that finds faint, slow-moving icy objects beyond Neptune in telescope images, using data from the 29 TB CFHT CLASSY survey archive}
-\resumeItem{Built and trained a 2.1M-parameter spatiotemporal U-Net with attention pooling over time: it accepts any number of images and predicts position, motion, brightness and uncertainty}
-\resumeItem{Built a filter on the model's own uncertainty and predicted motion that raised precision from 81\% to \textbf{98.5\%}: 1,000 of 1,015 reported objects matched planted test objects}
-\resumeItem{Extended the team's HDF5 and synthetic-object injection pipeline on CANFAR, and fixed a bug that had taught the model to memorize one direction of motion}
-\resumeItem{Built a separate search that recovers half of planted objects down to magnitude 26 on one night of one field (survey's quoted limit: 26.25)}
+\resumeItem{Built a PyTorch detector for faint, slow-moving objects beyond Neptune with data from the 29 TB CFHT CLASSY archive}
+\resumeItem{Trained a 2.1M-parameter spatiotemporal U-Net with attention pooling: it takes any number of images and predicts position, motion, brightness and uncertainty}
+\resumeItem{Used synthetic objects injected into real images (real point spread functions) to train and test against known answers}
+\resumeItem{Raised precision from 81\% to \textbf{98.5\%} (1,000 of 1,015 matched planted objects) by filtering on uncertainty and motion}
+\resumeItem{Extended the synthetic-object HDF5 pipeline on CANFAR and fixed a bug that biased the model to one motion direction}
+\resumeItem{A separate search recovers half of planted objects down to magnitude 26 (one night, one field; survey limit 26.25)}
+\resumeItem{Ran the full research loop: literature review, experiment design, result analysis and scientific documentation}
 \resumeItemListEnd
 
 \resumeSubheading
 {Chip Design Trainee Engineer}{Feb 2025 to May 2026}
 {NUST Chip Design Centre (NCDC), under Dr. Hammad M. Cheema $|$ \href{https://drive.google.com/file/d/17EuF3Bd4ZU8XQvqHsoAaCnHCkvGCVy8-/view}{\underline{Certificate}}}{Islamabad, Pakistan}
 \resumeItemListStart
-\resumeItem{Trained in C/C++, data structures and algorithms and computer architecture; then owned the model (training, compression, INT8 export) in a two-person image segmentation project}
+\resumeItem{Trained in C/C++, data structures and algorithms and computer architecture; then owned the model side (training, compression, INT8 export) of the final year project on FPGA image segmentation}
 \resumeItemListEnd
 
 \resumeSubheading
@@ -128,8 +140,8 @@ Engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG
 {AI and ML Research Intern}{June 2024 to Aug 2024}
 {Murabbi and HamsanTech, under Dr. Nazia Perwaiz $|$ \href{https://drive.google.com/file/d/1yeL4FOqfRAlLYOW_Gt-sP6P088JXYRkT/view}{\underline{Certificate}}}{Remote}
 \resumeItemListStart
-\resumeItem{Built SkinSense, a skin cancer classifier on 401,059 ISIC 2024 lesion records, only 0.1\% of them malignant; rebalanced the data and compared five models}
-\resumeItem{A soft-voting ensemble of Logistic Regression, XGBoost and LightGBM reached \textbf{0.963 AUC} and 87.6\% recall on a 33\% hold-out set}
+\resumeItem{Built SkinSense on 401,059 ISIC 2024 lesion records (0.1\% malignant): rebalanced the data and compared five models}
+\resumeItem{An ensemble of Logistic Regression, XGBoost and LightGBM reached \textbf{0.963 AUC} (87.6\% recall, 33\% hold-out)}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \vspace{-11pt}
@@ -139,8 +151,12 @@ Engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG
 \resumeProjectHeading
 {\textbf{CashFlow: AI Money Tracker} $|$ \emph{Founder and CEO, Next.js, TypeScript, Supabase} $|$ \href{https://usecashflow.vercel.app}{\underline{Live}}}{2026 to Present}
 \resumeItemListStart
-\resumeItem{Built and launched a web app that turns receipt photos and voice notes into transactions, using in-browser OCR, Groq vision and speech models and a spending chatbot}
-\resumeItem{Deployed on Vercel with Supabase Postgres, row-level security and authentication; tracks borrowed and lent money separately from income}
+\resumeItem{\textbf{Capture:} reads camera shots, receipt photos, PDF receipts and whole bank statements with Groq vision, in-browser OCR and PDF text extraction, then shows an editable review screen that flags duplicates}
+\resumeItem{\textbf{CashBot assistant:} an LLM agent that answers questions from the user's own data through database tools, drafts entries for approval, takes voice input (Whisper) and streams its replies}
+\resumeItem{\textbf{Debts and lending:} per-person balances with due dates, overdue countdowns and one-click settling; borrowed, lent and saved money is never counted as income or expense}
+\resumeItem{\textbf{Money views:} 160 currencies plus custom codes, multiple accounts, converted total balance and net worth, monthly category budgets, and spending by day, week, month and year}
+\resumeItem{\textbf{Subscriptions:} tracks subscriptions and free trials, detects them from past entries and sends renewal reminders by push notification and calendar links; PDF and CSV export}
+\resumeItem{\textbf{Platform:} Next.js 16, React 19 and Supabase Postgres on Vercel, with row-level security on every table, email and Google sign-in, exact decimal money and a privacy blur mode}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \vspace{-11pt}
@@ -150,53 +166,51 @@ Engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG
 \resumeProjectHeading
 {\textbf{SureSend: AI Scam Protection for Payments} $|$ \emph{Next.js, Postgres, Groq, Gemini, PayPal} $|$ \href{https://github.com/Awais-Asghar/paypal-ai-hackathon}{\underline{GitHub}} $|$ \href{https://youtu.be/JHUiZ52T3pA}{\underline{Video}}}{2026}
 \resumeItemListStart
-\resumeItem{Solo hackathon build: an AI agent reads the message, screenshot or voicemail behind a payment and rates the scam risk before the money leaves}
-\resumeItem{High-risk PayPal payments stay on hold until the named family member signs in with PayPal and confirms; medium-risk ones wait 24 hours}
-\resumeItem{Fixed red-flag rules set a minimum risk level that the AI can raise but never lower, and the AI has no direct access to payments}
+\resumeItem{\textbf{Problem:} in voice-clone, fake tax, romance and support scams, victims send the money themselves, under pressure}
+\resumeItem{Holds the payment as a PayPal authorization while an AI check-in reads the scam message, a screenshot or a voicemail}
+\resumeItem{Fixed red-flag rules set a minimum risk level the AI can raise but never lower, and the AI cannot move money itself}
+\resumeItem{High-risk payments wait for a family member verified with Log In with PayPal; medium-risk ones cool off for 24 hours}
+\resumeItem{Adds a stop button, family dashboard, fraud report draft, signed webhooks, audit trail and 52 tests (PayPal sandbox)}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{AI Exam Paper Generator (RAG)} $|$ \emph{LangChain, FAISS, Groq, Llama 3.1} $|$ \href{https://github.com/Awais-Asghar/AI-Based-Exam-Paper-Generator-using-RAG}{\underline{GitHub}}}{2026}
 \resumeItemListStart
-\resumeItem{Team of two: built the RAG pipeline (PDF text extraction, chunking, MiniLM embeddings, FAISS, LLM generation) with JSON checks, retry and PDF export}
-\resumeItem{In a manual check, 25 of 25 questions were grounded in the source slides, against 23 of 25 for a TF-IDF retrieval baseline}
+\resumeItem{Turns course PDFs into exam papers: chunking, MiniLM embeddings and FAISS cosine search feed Llama 3.1}
+\resumeItem{Writes MCQ, true/false, short answer, fill-in-the-blank and descriptive questions at three Bloom's taxonomy levels}
+\resumeItem{Strict JSON validation with retry and mark totals; exports a PDF with a separate answer key}
+\resumeItem{Manual check: 25 of 25 questions grounded in the source slides, against 23 of 25 for a TF-IDF baseline}
 \resumeItemListEnd
 
 \resumeProjectHeading
-{\textbf{Lightweight U-Net for Segmentation (Final Year Project)} $|$ \emph{TensorFlow, Keras, INT8}}{2025 to 2026}
+{\textbf{Lightweight U-Net for Road Scene Segmentation (Final Year Project)} $|$ \emph{TensorFlow, INT8}}{2025 to 2026}
 \resumeItemListStart
-\resumeItem{Owned the model in a two-person project: prepared 5,000 driving images in 13 classes and compared five U-Net variants, from 8.66M to 0.13M parameters}
-\resumeItem{Chose a 0.54M one (97.04\% pixel accuracy, 72\% mIoU, 0.79 F1 in floating point); its INT8 weights take 570 KB, \textbf{56x} smaller than the 32 MB baseline}
-\resumeItemListEnd
-
-\resumeProjectHeading
-{\textbf{Driving Scene Segmentation with U-Net} $|$ \emph{TensorFlow, OpenCV} $|$ \href{https://github.com/Awais-Asghar/Autonomous-Driving-Scene-Segmentation-with-U-Net}{\underline{GitHub}}}{2025}
-\resumeItemListStart
-\resumeItem{Built a 13-class road scene U-Net from scratch: 98.58\% pixel accuracy, 0.86 mean IoU, 0.92 F1 on CARLA test images}
-\resumeItemListEnd
-
-\resumeProjectHeading
-{\textbf{RecycleVision: Waste Image Classification} $|$ \emph{TensorFlow, EfficientNetB0} $|$ \href{https://github.com/Awais-Asghar/RecycleVision-Automated-Waste-Classification-using-EfficientlNet}{\underline{GitHub}}}{Nov 2025}
-\resumeItemListStart
-\resumeItem{Transfer learning on 19,762 photos in 10 classes: \textbf{92.9\%} test accuracy and 0.92 macro F1}
+\resumeItem{13-class driving scene segmentation on 5,000 CARLA images (4,000 train, 800 validation, 200 test)}
+\resumeItem{From-scratch 8.66M-parameter baseline: 98.37\% pixel accuracy, 85\% mIoU, too large for a Zynq-7020's memory}
+\resumeItem{Chose a 0.54M variant out of five, with \textbf{16x} fewer parameters: 97.04\% accuracy, 72\% mIoU, 0.79 F1 (floating point)}
+\resumeItem{Exported INT8 weights for the FPGA: 570 KB, \textbf{56x} smaller than the 32 MB floating-point baseline}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Fabric Defect Detection} $|$ \emph{Python, OpenCV, NVIDIA Jetson} $|$ \href{https://github.com/Awais-Asghar/Real-Time-Fabric-Defect-Detection-on-Jetson-Nano}{\underline{GitHub}}}{Dec 2025}
 \resumeItemListStart
-\resumeItem{Team of four: compared six classical (training-free) detectors, fused the best three and built a live hole detector}
+\resumeItem{Training-free detection of holes and line defects: compares six classical detectors and fuses the best three}
+\resumeItem{Live Jetson hole detector on a USB camera: learns the cloth colour, filters blobs, shows defect count and frame rate}
 \resumeItemListEnd
 
 \resumeProjectHeading
 {\textbf{Tweet Sentiment Classification} $|$ \emph{PyTorch, RNN, LSTM} $|$ \href{https://github.com/Awais-Asghar/SentimentFlow-RNN-and-LSTM-Powered-Tweet-Analysis}{\underline{GitHub}}}{Dec 2025}
 \resumeItemListStart
-\resumeItem{Recurrent networks on 1.6 million tweets (Sentiment140): LSTM 83.29\% validation accuracy against 79.55\% for an RNN}
+\resumeItem{Cleaned and tokenised 1.6 million tweets (Sentiment140) into a 423,305-word vocabulary}
+\resumeItem{A 2-layer LSTM reached \textbf{83.29\%} validation accuracy (F1 0.83), against 79.55\% (F1 0.79) for a 2-layer RNN}
 \resumeItemListEnd
 
 \resumeProjectHeading
-{\textbf{Customer Support Chatbot} $|$ \emph{Node.js, Groq, WooCommerce API} $|$ \href{https://github.com/Awais-Asghar/TechStore-Chatbot}{\underline{GitHub}}}{2026}
+{\textbf{Customer Support Chatbot} $|$ \emph{Node.js, Groq, Llama 3.3, WooCommerce API} $|$ \href{https://github.com/Awais-Asghar/TechStore-Chatbot}{\underline{GitHub}}}{2026}
 \resumeItemListStart
-\resumeItem{English and Roman Urdu chatbot for a networking store, answering from live product data with keys kept server side}
+\resumeItem{Answers from live product data for a networking store, through a serverless function that hides API keys}
+\resumeItem{Keyword search, budget detection, typo correction and a guard that replaces unknown product links}
+\resumeItem{Replies in English or Roman Urdu, handles abusive messages and offers quick-reply buttons on mobile}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \vspace{-11pt}
@@ -212,18 +226,6 @@ Engineer specializing in \textbf{computer vision}, \textbf{LLM applications (RAG
 \textbf{Tools}{: HDF5, CANFAR, NVIDIA Jetson, Power BI, Tableau, Excel, Matplotlib, Seaborn, Git / GitHub, Linux, Jupyter, LaTeX}
 }}
 \end{itemize}
-\vspace{-11pt}
-
-\section{Education}
-\resumeSubHeadingListStart
-\resumeSubheading
-{National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
-{BE Electrical Engineering $|$ \href{https://drive.google.com/file/d/1QUf9-kVhXMMDFkz2crAxtr70eEqo5_KD/view}{\underline{Degree}} $|$ \href{https://drive.google.com/file/d/1ZjWtIibjhEj63qYROHHc-FJQbRnBerab/view}{\underline{Transcript}}}{Sept 2022 to June 2026}
-\resumeItemListStart
-\resumeItem{CGPA: 3.63/4.0 \quad Specialization GPA: 3.94/4.0 \quad Merit Scholarship, 2024 to 2026 \quad Dean's Honor List (4 times)}
-\resumeItem{Coursework: Machine Learning, Deep Learning, Computer Vision, Parallel and Distributed Processing, Digital Signal Processing, Probability and Statistics, Linear Algebra}
-\resumeItemListEnd
-\resumeSubHeadingListEnd
 \vspace{-11pt}
 
 \section{Certifications}
