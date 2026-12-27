@@ -47,9 +47,12 @@ export async function POST(req: Request) {
   }
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
 
-  const history: Msg[] = parsed.data.messages
-    .slice(-MAX_TURNS * 2)
-    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+  const recent = parsed.data.messages.slice(-MAX_TURNS * 2);
+  // Replies run long. Older ones only need their gist, or the history eats the model's per-minute quota.
+  const history: Msg[] = recent.map((m, i) => ({
+    role: m.role,
+    content: m.content.slice(0, m.role === "assistant" && i < recent.length - 2 ? 600 : MAX_CHARS),
+  }));
 
   const focus = history
     .filter((m) => m.role === "user")

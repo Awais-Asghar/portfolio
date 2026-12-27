@@ -96,11 +96,12 @@ async function typeOut(
   if (!signal.aborted && text()) paint(text());
 }
 
-/** Opens the chat in its own tab, reusing that tab next time; the saved history carries the conversation over. */
+/**
+ * Opens the chat in its own tab, reusing that tab next time; the saved history carries the conversation over.
+ * A link rather than window.open: Chrome can refuse window.open even on a real click while letting a link through.
+ */
 function openChatTab() {
-  const w = window.open("/chat", "ask-awais");
-  w?.focus();
-  return w !== null;
+  Object.assign(document.createElement("a"), { href: "/chat", target: "ask-awais" }).click();
 }
 
 /** Site links open in the same tab, except from the chat tab, where that would drop the conversation. */
@@ -266,9 +267,8 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
     setInputScrolls(el.scrollHeight > INPUT_MAX_PX);
   }, [input, shown]);
 
-  // A new tab first; the in-page panel only if the browser blocks it.
   const openChat = useCallback(() => {
-    if (!standalone && !openChatTab()) setOpen(true);
+    if (!standalone) openChatTab();
   }, [standalone]);
 
   useEffect(() => {

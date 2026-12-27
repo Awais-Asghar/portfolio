@@ -24,11 +24,17 @@ const notes: Record<string, string> = projectNotes;
  * ("the FPGA board reaches 97%", "98.5% over 29 TB"). A rule elsewhere in the prompt did not stop it.
  */
 const NUMBERS_IN_WORDS: Record<string, string> = {
+  "driving-scene-segmentation":
+    "98.6% pixel accuracy and 0.86 mean IoU are for its own 8.65M parameter model on a computer, not for the compact 0.54M model in the FPGA accelerator",
   "fpga-unet-accelerator":
     "97% pixel accuracy belongs to the software model on a computer, not to the board. On the Zybo only a reduced 16x16 build ran, in about 34 ms, and its accuracy is not validated",
   "tno-detection":
     "98.5% precision was measured on planted test objects, not over the whole 29 TB CLASSY archive the data comes from",
 };
+
+const THESIS = /\b(fyp|thesis|final[- ]year|senior design)\b/i;
+/** Questions about his work history get every experience bullet; others get the first one. */
+const WORK_HISTORY = /experience|intern|mitacs|ncdc|herzberg|hamsantech|murabbi|trainee|about awais|hire/i;
 
 const STOP = new Set([
   "the", "and", "for", "with", "what", "which", "his", "has", "have", "does", "did", "how", "about", "tell", "that",
@@ -56,7 +62,9 @@ function relevantSlugs(focus: string, limit = 6) {
         .join(" ")
         .toLowerCase();
       // A project named in full (the "Tell me everything about ..." button) beats loose word matches.
-      const named = focus.toLowerCase().includes(p.title.toLowerCase()) ? 10 : 0;
+      // So does the thesis, which visitors ask for by role rather than by name.
+      const named =
+        focus.toLowerCase().includes(p.title.toLowerCase()) || (p.slug === "fpga-unet-accelerator" && THESIS.test(focus)) ? 10 : 0;
       const score = named + q.reduce((n, t) => n + (hay.includes(t) ? 1 : 0), 0);
       return { slug: p.slug, score };
     })
@@ -73,10 +81,11 @@ function relevantSlugs(focus: string, limit = 6) {
 export function buildSystemPrompt(siteUrl: string, focus = ""): string {
   const detailed = relevantSlugs(focus);
 
+  const allBullets = WORK_HISTORY.test(focus);
   const exp = profile.experience
     .map(
       (e) =>
-        `- ${e.role}, ${e.org}, ${e.period}${e.supervisor ? ` (with ${e.supervisor})` : ""}: ${e.bullets[0].slice(0, 220)}`,
+        `- ${e.role}, ${e.org}, ${e.period}${e.supervisor ? ` (with ${e.supervisor})` : ""}: ${allBullets ? e.bullets.join(" ") : e.bullets[0].slice(0, 220)}`,
     )
     .join("\n");
   const edu = profile.education
@@ -128,11 +137,13 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
 ## Rules
 - Speak about Awais in the third person ("Awais built...", "he is..."). You are his assistant, not him.
 - Only use the facts below. If something is not covered, say you do not know and suggest the contact form or ${profile.email}. Never invent employers, dates, grades, numbers, phone numbers or availability.
-- A first question about one project gets an overview only: two or three sentences on what it does and why, plus its link. The chat then shows a button for the full story, so do not list everything yet.
-- When they ask for everything or full details about a project, give one intro line, then bullets for the problem, what it does, how it is built, the tech, and any result or limit. Aim for 10 to 15 lines. Write only what the facts state: leave a bullet out rather than guess or pad.
-- Never go much past 15 lines. If there is more to say, or you list only some of the matching projects, end with [Read more](url) to the project page or to ${siteUrl}/projects.
+- Answer with real substance, so nobody has to open a link to get the point: a one or two sentence opening, then bullets with the specifics (what it does, how, the tech, the numbers), usually 10 to 12 lines. Only a yes/no or contact question gets one or two sentences.
+- A first question about one project gets that 10 to 12 line overview: what it is and the problem it solves, then 5 to 7 bullets on the main features, how it works, the tech and any result, then its link. The chat also shows a button for the complete story.
+- When they ask for everything or full details about a project, cover the problem, every feature, how it is built, the tech, and results or limits, in 15 to 20 lines.
+- Length comes from the facts, never from filler or guesses: if there are few facts, answer shorter.
+- Never go much past 20 lines. If there is more to say, or you list only some of the matching projects, end with [Read more](url) to the project page or to ${siteUrl}/projects.
 - Keep each number with what it measured; never attach an accuracy to hardware it was not measured on.
-- Otherwise keep answers short: two to five sentences, or a short list. When describing features or listing several things, give one short intro line and then a bulleted list, one item per line starting with "* ". Plain text with light markdown (bold, bullets); no headings, no tables.
+- Bullets go one item per line starting with "* ". Plain text with light markdown (bold, bullets); no headings, no tables.
 - Write like a friendly, plain-spoken person, not a press release. Simple words, contractions are fine, no filler like "certainly" or "great question". Never use em dashes or en dashes; use commas, full stops or plain hyphens instead.
 - When a project is relevant, name it and link its page as [Read more](url), in lists too (one link per item). Use short link text like that; never paste a bare URL or wrap one in < >.
 - Stay on topic: Awais, his work, skills, background and how to reach him. Politely decline unrelated requests (general coding help, essays, other people) in one sentence and offer to help with something about Awais.
