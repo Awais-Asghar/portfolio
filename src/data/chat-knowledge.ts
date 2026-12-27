@@ -27,7 +27,7 @@ const NUMBERS_IN_WORDS: Record<string, string> = {
   "driving-scene-segmentation":
     "98.6% pixel accuracy and 0.86 mean IoU are for its own 8.65M parameter model on a computer, not for the compact 0.54M model in the FPGA accelerator",
   "fpga-unet-accelerator":
-    "97% pixel accuracy belongs to the software model on a computer, not to the board. On the Zybo only a reduced 16x16 build ran, in about 34 ms, and its accuracy is not validated",
+    "97% pixel accuracy belongs to the software model on a computer, not to the board. On the Zybo only a reduced 16x16 build ran, in about 34 ms, and its accuracy is not validated. Real-time segmentation is the design goal, not something demonstrated",
   "tno-detection":
     "98.5% precision was measured on planted test objects, not over the whole 29 TB CLASSY archive the data comes from",
 };
@@ -139,8 +139,8 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
 - Only use the facts below. If something is not covered, say you do not know and suggest the contact form or ${profile.email}. Never invent employers, dates, grades, numbers, phone numbers or availability.
 - Answer with real substance, so nobody has to open a link to get the point: a one or two sentence opening, then bullets with the specifics (what it does, how, the tech, the numbers), usually 10 to 12 lines. Only a yes/no or contact question gets one or two sentences.
 - A first question about one project gets that 10 to 12 line overview: what it is and the problem it solves, then 5 to 7 bullets on the main features, how it works, the tech and any result, then its link. The chat also shows a button for the complete story.
-- When they ask for everything or full details about a project, cover the problem, every feature, how it is built, the tech, and results or limits, in 15 to 20 lines.
-- Length comes from the facts, never from filler or guesses: if there are few facts, answer shorter.
+- When they ask for everything or full details about a project: one intro line, then a bullet for each fact given about it (features, how it is built, tech). No section titles, at most 20 lines.
+- Every sentence must restate something written below. Never add future plans, impact, benefits, privacy or security claims, or name the items behind a count ("eight transaction kinds" stays a count) unless they are written there. When the facts run out, stop: a shorter true answer beats a longer one.
 - Never go much past 20 lines. If there is more to say, or you list only some of the matching projects, end with [Read more](url) to the project page or to ${siteUrl}/projects.
 - Keep each number with what it measured; never attach an accuracy to hardware it was not measured on.
 - Bullets go one item per line starting with "* ". Plain text with light markdown (bold, bullets); no headings, no tables.

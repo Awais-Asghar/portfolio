@@ -76,7 +76,7 @@ export async function POST(req: Request) {
             messages,
             tools: chatTools,
             tool_choice: "auto",
-            temperature: 0.4,
+            temperature: 0.2, // higher and it filled long answers with invented features and plans
             max_completion_tokens: 900,
             reasoning_effort: "low",
             include_reasoning: false,
