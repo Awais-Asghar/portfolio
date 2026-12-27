@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowUp, Mic, RotateCcw, Square, X } from "lucide-react";
+import { ArrowLeft, ArrowUp, Mic, RotateCcw, Square, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -15,12 +15,14 @@ interface Msg {
   content: string;
 }
 
+/** What recruiters usually ask about a candidate first: who, why him, skills, experience, work, availability. */
 const suggestions = [
-  "What was Awais's final year project?",
-  "Which FPGA boards has he worked with?",
-  "What LLM or RAG work has he done?",
-  "Is he open to roles in Canada?",
-  "I'd like to send Awais a message",
+  "Tell me about Awais",
+  "Why should we hire him?",
+  "What are his strongest skills?",
+  "What work experience does he have?",
+  "What are his best projects?",
+  "Is he open to new roles, and how do I reach him?",
 ];
 
 /** Button under an answer that links to a project. The system prompt answers it in full. */
@@ -94,20 +96,14 @@ async function typeOut(
   if (!signal.aborted && text()) paint(text());
 }
 
-/** Opens the chat in its own window. A second click brings it forward without reloading the conversation. */
-function openChatWindow() {
-  const w = window.open("", "ask-awais", "popup,width=480,height=760");
-  if (!w) return false;
-  try {
-    if (w.location.pathname !== "/chat") w.location.href = "/chat";
-  } catch {
-    w.location.href = "/chat"; // it was taken to another site
-  }
-  w.focus();
-  return true;
+/** Opens the chat in its own tab, reusing that tab next time; the saved history carries the conversation over. */
+function openChatTab() {
+  const w = window.open("/chat", "ask-awais");
+  w?.focus();
+  return w !== null;
 }
 
-/** Site links open in the same tab, except from the chat window, where that would drop the conversation. */
+/** Site links open in the same tab, except from the chat tab, where that would drop the conversation. */
 function opensHere(href: string) {
   return typeof window !== "undefined" && href.startsWith(window.location.origin) && window.location.pathname !== "/chat";
 }
@@ -133,12 +129,51 @@ function recognitionClass() {
 const noSubscribe = () => () => {};
 
 /** The chat's own mark, with its inverted twin for the dark theme. */
-function BotLogo() {
+function BotLogo({ size = 40 }: { size?: number }) {
   return (
     <>
-      <Image src="/images/chat-logo.png" alt="" width={40} height={40} className="h-10 w-10 rounded-full dark:hidden" />
-      <Image src="/images/chat-logo-dark.png" alt="" width={40} height={40} className="hidden h-10 w-10 rounded-full dark:block" />
+      <Image src="/images/chat-logo.png" alt="" width={size} height={size} className="shrink-0 rounded-full dark:hidden" />
+      <Image src="/images/chat-logo-dark.png" alt="" width={size} height={size} className="hidden shrink-0 rounded-full dark:block" />
     </>
+  );
+}
+
+/** Where the profile page sends people. */
+const profileLinks = [
+  ["View resume", "/resume"],
+  ["All projects", "/projects"],
+  ["Contact Awais", "/#contact"],
+];
+
+/** The assistant's contact page, opened from the header the way a chat app does it. */
+function Profile({ status, wide }: { status: string; wide: boolean }) {
+  return (
+    <div className="absolute inset-0 overflow-y-auto bg-paper-2">
+      <div className={cn("space-y-3 pb-6", wide && "mx-auto max-w-3xl")}>
+        <div className="flex flex-col items-center border-b border-rule bg-paper px-4 py-8">
+          <BotLogo size={128} />
+          <p className="mt-4 font-serif text-2xl">AI Assistant</p>
+          <p className="text-sm text-muted">{status}</p>
+        </div>
+        <div className="border-y border-rule bg-paper px-4 py-4">
+          <p className="text-xs text-muted">About</p>
+          <p className="mt-1 text-sm leading-relaxed">
+            I am {profile.firstName}&apos;s chatbot. Ask me about his projects, experience, skills and education, or let me pass him a
+            message. I can make mistakes.
+          </p>
+        </div>
+        <ul className="divide-y divide-rule border-y border-rule bg-paper text-sm">
+          {profileLinks.map(([label, href]) => (
+            <li key={href}>
+              <a href={href} target="_blank" rel="noreferrer" className="block px-4 py-3 hover:text-accent">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="px-4 text-center text-xs text-muted">Your chat history is saved in this browser. Clear chat removes it.</p>
+      </div>
+    </div>
   );
 }
 
@@ -165,6 +200,8 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
   const [listening, setListening] = useState(false);
   const [micError, setMicError] = useState("");
   const micRef = useRef<Recognition | null>(null);
+  const [info, setInfo] = useState(false); // the profile page is showing
+  const status = unavailable ? "offline" : busy ? "typing…" : "online";
 
   // Once, straight after hydration: the server render cannot see the visitor's storage.
   if (inBrowser && !restored) {
@@ -229,9 +266,9 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
     setInputScrolls(el.scrollHeight > INPUT_MAX_PX);
   }, [input, shown]);
 
-  // A new window first; the in-page panel only if the browser blocks it.
+  // A new tab first; the in-page panel only if the browser blocks it.
   const openChat = useCallback(() => {
-    if (!standalone && !openChatWindow()) setOpen(true);
+    if (!standalone && !openChatTab()) setOpen(true);
   }, [standalone]);
 
   useEffect(() => {
@@ -241,20 +278,25 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
 
   useEffect(() => {
     if (!shown) return;
-    const onKey = (e: globalThis.KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (info) setInfo(false);
+      else setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     const t = setTimeout(() => inputRef.current?.focus(), 80);
     return () => {
       window.removeEventListener("keydown", onKey);
       clearTimeout(t);
     };
-  }, [shown]);
+  }, [shown, info]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: reduce ? "auto" : "smooth" });
   }, [messages, shown, busy, reduce]);
 
   function close() {
+    setInfo(false);
     if (!standalone) return setOpen(false);
     // A typed-in or bookmarked /chat cannot be closed by script, so go home instead.
     if (window.opener) window.close();
@@ -388,10 +430,12 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
             exit={{ opacity: 0, y: 12 }}
             transition={reduce ? { duration: 0 } : { duration: 0.25 }}
             aria-label="Open chat assistant"
-            className="fixed bottom-5 right-5 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-ink pl-1 pr-5 text-sm font-medium text-paper shadow-card transition hover:bg-accent hover:text-accent-ink md:bottom-7 md:right-7"
+            className="group fixed bottom-5 right-5 z-50 inline-flex h-12 items-center rounded-full bg-ink p-1 text-sm font-medium text-paper shadow-card transition-colors hover:bg-accent hover:text-accent-ink md:bottom-7 md:right-7"
           >
             <BotLogo />
-            Ask about Awais
+            <span className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 group-hover:max-w-40 group-hover:pl-2 group-hover:pr-4 group-focus-visible:max-w-40 group-focus-visible:pl-2 group-focus-visible:pr-4 motion-reduce:transition-none">
+              Ask about Awais
+            </span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -412,16 +456,30 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                 "md:inset-auto md:bottom-7 md:right-7 md:h-[min(640px,calc(100vh-56px))] md:w-[400px] md:rounded-xl md:border md:border-rule md:shadow-card",
             )}
           >
-            <header className="flex items-center justify-between border-b border-rule px-4 py-3">
-              <div className="flex items-center gap-3">
-                <BotLogo />
-                <div>
-                  <p className="text-sm font-medium leading-none">Ask about Awais</p>
-                  <p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
-                    {unavailable ? "Offline" : "AI Assistant"}
-                  </p>
-                </div>
-              </div>
+            <header className="flex items-center justify-between border-b border-rule px-3 py-2.5">
+              {info ? (
+                <button
+                  type="button"
+                  onClick={() => setInfo(false)}
+                  className="flex h-10 items-center gap-3 rounded-full px-3 text-sm font-medium hover:bg-paper-2"
+                >
+                  <ArrowLeft size={18} aria-hidden />
+                  Contact info
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setInfo(true)}
+                  title="View profile"
+                  className="flex items-center gap-3 rounded-full pr-4 text-left hover:bg-paper-2"
+                >
+                  <BotLogo />
+                  <span>
+                    <span className="block text-sm font-medium leading-none">AI Assistant</span>
+                    <span className="mt-1 block text-xs text-muted">{status}</span>
+                  </span>
+                </button>
+              )}
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -443,7 +501,9 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
               </div>
             </header>
 
-            <div ref={listRef} className={cn("flex-1 space-y-4 overflow-y-auto px-4 py-4", standalone && "mx-auto w-full max-w-3xl")}>
+            <div className="relative flex min-h-0 flex-1 flex-col bg-paper-2">
+              <div inert={info} className="flex min-h-0 flex-1 flex-col">
+            <div ref={listRef} className={cn("flex-1 space-y-3 overflow-y-auto px-4 py-4", standalone && "mx-auto w-full max-w-3xl")}>
               {messages.map((m) => (
                 <Bubble key={m.id} msg={m} streaming={busy && m.role === "assistant" && m === messages[messages.length - 1]} />
               ))}
@@ -454,7 +514,7 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                       <button
                         type="button"
                         onClick={() => void send(s)}
-                        className="rounded-full border border-rule px-3 py-1.5 text-left text-xs text-ink-2 transition hover:border-ink hover:text-ink"
+                        className="rounded-full border border-rule bg-paper px-3 py-1.5 text-left text-xs text-ink-2 transition hover:border-ink hover:text-ink"
                       >
                         {s}
                       </button>
@@ -464,8 +524,8 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
               )}
             </div>
 
-            <form onSubmit={onSubmit} className={cn("border-t border-rule p-3", standalone && "mx-auto w-full max-w-3xl")}>
-              <div className="flex items-end gap-2 rounded-lg border border-rule bg-paper-2 p-1.5 focus-within:border-ink">
+            <form onSubmit={onSubmit} className={cn("p-3", standalone && "mx-auto w-full max-w-3xl")}>
+              <div className="flex items-end gap-2 rounded-3xl border border-rule bg-paper p-1.5 focus-within:border-ink">
                 <textarea
                   ref={inputRef}
                   value={input}
@@ -486,7 +546,7 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                     aria-label={listening ? "Stop listening" : "Speak your message"}
                     aria-pressed={listening}
                     className={cn(
-                      "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition",
+                      "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition",
                       listening ? "bg-accent text-accent-ink motion-safe:animate-pulse" : "text-muted hover:bg-paper-3 hover:text-ink",
                     )}
                   >
@@ -497,7 +557,7 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                   type="submit"
                   disabled={busy || !input.trim()}
                   aria-label="Send"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink text-paper transition hover:bg-accent hover:text-accent-ink disabled:opacity-40"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition hover:bg-accent hover:text-accent-ink disabled:opacity-40"
                 >
                   <ArrowUp size={16} />
                 </button>
@@ -506,6 +566,9 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                 {micError || "AI assistant. It can make mistakes."}
               </p>
             </form>
+              </div>
+              {info && <Profile status={status} wide={standalone} />}
+            </div>
           </motion.section>
         )}
       </AnimatePresence>
@@ -519,8 +582,8 @@ function Bubble({ msg, streaming }: { msg: Msg; streaming: boolean }) {
     <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[0.9rem] leading-relaxed",
-          mine ? "rounded-br-md bg-ink text-paper" : "rounded-bl-md border border-rule bg-paper-2 text-ink",
+          "max-w-[88%] whitespace-pre-wrap rounded-lg px-3.5 py-2.5 text-[0.9rem] leading-relaxed shadow-sm",
+          mine ? "rounded-tr-none bg-ink text-paper" : "rounded-tl-none border border-rule bg-paper text-ink",
         )}
       >
         {msg.content ? mine ? <Linkified text={msg.content} /> : <Answer text={humanize(msg.content)} /> : null}

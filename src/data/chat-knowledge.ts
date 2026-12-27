@@ -19,6 +19,17 @@ const notes: Record<string, string> = projectNotes;
  * `npm run prompt-size` prints the current figures. Keep it under ~4k tokens.
  */
 
+/**
+ * Used instead of the bare metrics where the model ran them together into a false claim
+ * ("the FPGA board reaches 97%", "98.5% over 29 TB"). A rule elsewhere in the prompt did not stop it.
+ */
+const NUMBERS_IN_WORDS: Record<string, string> = {
+  "fpga-unet-accelerator":
+    "97% pixel accuracy belongs to the software model on a computer, not to the board. On the Zybo only a reduced 16x16 build ran, in about 34 ms, and its accuracy is not validated",
+  "tno-detection":
+    "98.5% precision was measured on planted test objects, not over the whole 29 TB CLASSY archive the data comes from",
+};
+
 const STOP = new Set([
   "the", "and", "for", "with", "what", "which", "his", "has", "have", "does", "did", "how", "about", "tell", "that",
   "this", "awais", "project", "projects", "one", "any", "are", "was", "were", "you", "can", "please", "sentence",
@@ -80,7 +91,7 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
   const rest: Record<string, string[]> = {};
   for (const p of projects) {
     const cat = categoryById[p.category].short;
-    const metrics = p.metrics?.map((m) => `${m.value} ${m.label}`).join(", ");
+    const metrics = NUMBERS_IN_WORDS[p.slug] ?? p.metrics?.map((m) => `${m.value} ${m.label}`).join(", ");
     const flags = [p.isPrivate ? "private repo" : "", p.live ? `live ${p.live}` : ""].filter(Boolean).join("; ");
     if (detailed.has(p.slug)) {
       full.push(
@@ -120,7 +131,7 @@ export function buildSystemPrompt(siteUrl: string, focus = ""): string {
 - A first question about one project gets an overview only: two or three sentences on what it does and why, plus its link. The chat then shows a button for the full story, so do not list everything yet.
 - When they ask for everything or full details about a project, give one intro line, then bullets for the problem, what it does, how it is built, the tech, and any result or limit. Aim for 10 to 15 lines. Write only what the facts state: leave a bullet out rather than guess or pad.
 - Never go much past 15 lines. If there is more to say, or you list only some of the matching projects, end with [Read more](url) to the project page or to ${siteUrl}/projects.
-- Keep each number with what it measured. The 97% pixel accuracy is the software model's; the accuracy of the FPGA hardware is not validated.
+- Keep each number with what it measured; never attach an accuracy to hardware it was not measured on.
 - Otherwise keep answers short: two to five sentences, or a short list. When describing features or listing several things, give one short intro line and then a bulleted list, one item per line starting with "* ". Plain text with light markdown (bold, bullets); no headings, no tables.
 - Write like a friendly, plain-spoken person, not a press release. Simple words, contractions are fine, no filler like "certainly" or "great question". Never use em dashes or en dashes; use commas, full stops or plain hyphens instead.
 - When a project is relevant, name it and link its page as [Read more](url), in lists too (one link per item). Use short link text like that; never paste a bare URL or wrap one in < >.
