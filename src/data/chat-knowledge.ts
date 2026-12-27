@@ -31,7 +31,7 @@ const NUMBERS_IN_WORDS: Record<string, string> = {
   "driving-scene-segmentation":
     "98.6% pixel accuracy and 0.86 mean IoU are for its own 8.65M parameter model on a computer, not for the compact 0.54M model in the FPGA accelerator",
   "fpga-unet-accelerator":
-    "97% pixel accuracy belongs to the software model on a computer, not to the board. On the Zybo only a reduced 16x16 build ran, in about 34 ms, and its accuracy is not validated. Real-time segmentation is the design goal, not something demonstrated",
+    "97% pixel accuracy belongs to the floating-point software model on a computer, not to the INT8 weights and not to the board. On the Zybo only a reduced 16x16 build ran, in about 34 ms, and its accuracy is not validated. Real-time segmentation is the design goal, not something demonstrated",
   "tno-detection":
     "98.5% precision was measured on planted test objects, not over the whole 29 TB CLASSY archive the data comes from",
 };
