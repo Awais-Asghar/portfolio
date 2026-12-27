@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 import { siteUrl } from "@/lib/site";
 
 const fraunces = Fraunces({
@@ -97,7 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <ChatWidget />
+        <ChatWidget projectTitles={Object.fromEntries(projects.map((p) => [p.slug, p.title]))} />
       </body>
     </html>
   );
