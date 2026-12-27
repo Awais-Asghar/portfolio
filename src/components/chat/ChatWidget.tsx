@@ -502,25 +502,28 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
 
             <div className="relative flex min-h-0 flex-1 flex-col bg-paper-2">
               <div inert={info} className="flex min-h-0 flex-1 flex-col">
-            <div ref={listRef} className={cn("flex-1 space-y-3 overflow-y-auto px-4 py-4", standalone && "mx-auto w-full max-w-3xl")}>
-              {messages.map((m) => (
-                <Bubble key={m.id} msg={m} streaming={busy && m.role === "assistant" && m === messages[messages.length - 1]} />
-              ))}
-              {chips.length > 0 && (
-                <ul className="flex flex-wrap gap-2 pt-1">
-                  {chips.map((s) => (
-                    <li key={s}>
-                      <button
-                        type="button"
-                        onClick={() => void send(s)}
-                        className="rounded-full border border-rule bg-paper px-3 py-1.5 text-left text-xs text-ink-2 transition hover:border-ink hover:text-ink"
-                      >
-                        {s}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            {/* The width limit sits inside, so the scrollbar is at the window edge, not mid-page. */}
+            <div ref={listRef} className="flex-1 overflow-y-auto">
+              <div className={cn("space-y-3 px-4 py-4", standalone && "mx-auto w-full max-w-3xl")}>
+                {messages.map((m) => (
+                  <Bubble key={m.id} msg={m} streaming={busy && m.role === "assistant" && m === messages[messages.length - 1]} />
+                ))}
+                {chips.length > 0 && (
+                  <ul className="flex flex-wrap gap-2 pt-1">
+                    {chips.map((s) => (
+                      <li key={s}>
+                        <button
+                          type="button"
+                          onClick={() => void send(s)}
+                          className="rounded-full border border-rule bg-paper px-3 py-1.5 text-left text-xs text-ink-2 transition hover:border-ink hover:text-ink"
+                        >
+                          {s}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
 
             <form onSubmit={onSubmit} className={cn("p-3", standalone && "mx-auto w-full max-w-3xl")}>
