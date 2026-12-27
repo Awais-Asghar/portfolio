@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowLeft, ArrowUp, Mic, RotateCcw, Square, X } from "lucide-react";
+import { ArrowLeft, ArrowUp, Mic, Square, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -484,11 +484,10 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                 <button
                   type="button"
                   onClick={reset}
-                  aria-label="Clear chat"
-                  title="Clear chat"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-paper-2 hover:text-ink"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-rule px-3 text-xs font-medium text-ink hover:bg-paper-2"
                 >
-                  <RotateCcw size={14} />
+                  <Trash2 size={13} aria-hidden />
+                  Clear chat
                 </button>
                 <button
                   type="button"
