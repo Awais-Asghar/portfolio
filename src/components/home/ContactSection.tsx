@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Loader2, MessageCircle } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { ProgressFill } from "@/components/ui/effects";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 
@@ -123,7 +124,12 @@ export function ContactSection() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <Button type="submit" disabled={status === "sending" || status === "sent"}>
+            <Button
+              type="submit"
+              disabled={status === "sending" || status === "sent"}
+              className="relative isolate overflow-hidden disabled:opacity-100"
+            >
+              <ProgressFill status={status} />
               {status === "sending" ? (
                 <>
                   <Loader2 size={15} className="animate-spin" /> Sending

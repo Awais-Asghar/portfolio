@@ -4,6 +4,7 @@ import { ArrowUpRight, Lock } from "lucide-react";
 import { thumbnailSrc, type Project } from "@/data/projects";
 import { CategoryBadge } from "./CategoryBadge";
 import { cn } from "@/lib/utils";
+import { VelocityTilt } from "@/components/ui/effects";
 
 interface Props {
   project: Project;
@@ -16,6 +17,7 @@ export function ProjectCard({ project: p, size = "md", priority = false, classNa
   const lg = size === "lg";
   return (
     <article className={cn("group flex flex-col", className)}>
+      <VelocityTilt>
       <Link
         href={`/projects/${p.slug}`}
         className="relative block overflow-hidden rounded-md border border-rule bg-paper-2"
@@ -37,6 +39,7 @@ export function ProjectCard({ project: p, size = "md", priority = false, classNa
           </span>
         )}
       </Link>
+      </VelocityTilt>
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">

@@ -3,6 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { categories, type CategoryId } from "@/data/categories";
 import type { Project } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
@@ -49,6 +50,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     <div>
       <div className="flex flex-col gap-5 border-b border-rule pb-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="tablist" aria-label="Filter by category">
+          <LayoutGroup id="category-filter">
           <div className="flex w-max gap-2">
             <FilterChip active={active === ALL} onClick={() => select(ALL)} count={projects.length}>
               All
@@ -65,8 +67,9 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               </FilterChip>
             ))}
           </div>
+          </LayoutGroup>
         </div>
-        <label className="relative block lg:w-72">
+        <label className="relative block shrink-0 transition-[width] duration-300 ease-out lg:w-60 lg:focus-within:w-80">
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="search"
@@ -124,6 +127,7 @@ function FilterChip({
   hue?: string;
   children: React.ReactNode;
 }) {
+  const reduce = useReducedMotion();
   return (
     <button
       type="button"
@@ -131,10 +135,18 @@ function FilterChip({
       aria-selected={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-sm transition",
-        active ? "border-ink bg-ink text-paper" : "border-rule text-ink-2 hover:border-rule-strong hover:text-ink",
+        "relative isolate inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-sm transition-colors",
+        active ? "border-ink text-paper" : "border-rule text-ink-2 hover:border-rule-strong hover:text-ink",
       )}
     >
+      {active && (
+        <motion.span
+          layoutId="active-pill"
+          aria-hidden
+          className="absolute inset-[-1px] -z-10 rounded-full bg-ink"
+          transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+        />
+      )}
       {hue && <span className="h-2 w-2 rounded-full" style={{ background: active ? "currentColor" : hue }} />}
       {children}
       <span className={cn("font-mono text-[0.68rem]", active ? "text-paper/70" : "text-muted")}>{count}</span>

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,16 @@ export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [origin, setOrigin] = useState("100% 0%");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
+
+  function toggleMenu() {
+    // The menu spans the header width and opens from wherever its button sits.
+    const r = menuButton.current?.getBoundingClientRect();
+    if (r) setOrigin(`${((r.left + r.width / 2) / window.innerWidth) * 100}% 0%`);
+    setOpen((v) => !v);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -61,8 +72,9 @@ export function Nav() {
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
           <button
+            ref={menuButton}
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggleMenu}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -73,11 +85,17 @@ export function Nav() {
         </div>
       </div>
 
+      <AnimatePresence>
       {open && (
-        <nav
+        <motion.nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="container-x border-t border-rule bg-paper pb-5 pt-3 md:hidden"
+          className="container-x absolute inset-x-0 top-full border-y border-rule bg-paper pb-5 pt-3 shadow-card md:hidden"
+          style={{ transformOrigin: origin }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: -6 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -4 }}
+          transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 460, damping: 34 }}
         >
           <ul className="flex flex-col">
             {links.map((l) => (
@@ -92,8 +110,9 @@ export function Nav() {
               </li>
             ))}
           </ul>
-        </nav>
+        </motion.nav>
       )}
+      </AnimatePresence>
     </header>
   );
 }

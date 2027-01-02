@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
+import { HoldToConfirm } from "@/components/ui/effects";
 
 type Role = "user" | "assistant";
 interface Msg {
@@ -483,14 +484,14 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                   </button>
                 )}
                 <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={reset}
+                  <HoldToConfirm
+                    onConfirm={reset}
+                    holdingLabel="Keep holding"
                     className="inline-flex h-8 items-center gap-1.5 rounded-full border border-rule px-3 text-xs font-medium text-ink hover:bg-paper-2"
                   >
                     <Trash2 size={13} aria-hidden />
-                    Clear chat
-                  </button>
+                    Hold to clear
+                  </HoldToConfirm>
                   <button
                     type="button"
                     onClick={close}

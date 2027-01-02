@@ -87,7 +87,8 @@ src/
              SectionTitle (tab title follows /#about, /#experience, /#contact links)
     projects/ ProjectCard, ProjectGrid, CategoryBadge, ReadmeRenderer
     chat/    ChatWidget (launcher + panel + streaming client + dash humanizer + auto-growing input)
-    ui/      Section, Reveal, Button, Badge, icons
+    ui/      Section, Reveal, Button, Badge, icons, DocLinks,
+             effects (Magnetic, VelocityTilt, HoldToConfirm, ProgressFill, Squash, usePointerMotion)
   data/
     profile.ts        everything about Awais that is not a project (single source of truth)
     projects.ts       all projects, typed; drives grid, detail pages, thumbnails, sitemap, chatbot
@@ -124,6 +125,8 @@ Tailwind classes: `bg-paper`, `text-ink`, `border-rule`, `text-accent`, `bg-teal
 **Hero**: no eyebrow (removed 2026-12-08 at Awais's request); h1 "AI engineer working on *ML, LLMs and AI agents*." (italic accent part is hardcoded in `Hero.tsx`, with a non-breaking space in "AI agents"); tagline from `profile.tagline`. Portrait card overlay shows only the name and a GitHub button (location removed at Awais's request).
 
 **Motion**: `Reveal` fades/rises 18px on scroll (once). Hero staggers 80ms. Skills ticker (`Marquee.tsx`) has two rows: AI/ML/DL (`profile.marquee.ai`, red dots) scrolling left and hardware (`profile.marquee.hardware`, teal dots) scrolling right, 4s per item so both rows move at the same speed, faded edges, pauses on hover/focus, pause button at the LEFT end (on the right it hid under the chat launcher on laptop screens). Everything is static under reduced motion. Never use `initial={false}` with reduced motion (see decision log).
+
+**Micro-interactions** (2027-01-02, `ui/effects.tsx`), one job each: magnetic pull on the two hero buttons (max 7px); velocity tilt on project card images (tips with pointer speed, max 5 degrees, settles flat when the pointer stops); a gliding pill behind the active project filter (shared `layoutId`); the projects search widens from 240 to 320px on focus (kept visible, never collapsed to an icon); the theme icon squashes on each press (keyed to presses, so it never plays on load); the mobile menu grows out of its button (transform-origin read from the button); a page-shaped skeleton covers the resume PDF until it loads (4s fallback, because some browsers never fire load); the contact submit button fills as a progress bar; Clear chat in the assistant is now Hold to clear (800ms, drains if released, Enter/Space hold too, a screen-reader click confirms at once). Decoration (magnetic, tilt) runs only for a fine pointer without reduced motion; feedback (hold fill, send fill) stays but loses its springs. Liquid heart was left out: the site has nothing to like. Research behind the choices: no study shows users prefer any of these, so each is subtle and functional (NN/g and Viget on skeletons: only for waits over about a second; hold-to-confirm suits irreversible actions).
 
 **Dark mode**: `ThemeScript` sets `data-theme` before paint from `localStorage.theme` or OS preference; `ThemeToggle` flips it. Tailwind `dark:` variant is remapped to `[data-theme="dark"]`. Generated SVG thumbnails stay paper-coloured in dark mode by design.
 
@@ -245,6 +248,7 @@ Local: copy `.env.example` → `.env.local` (none exists on this machine). Produ
 - **2026-12-13** Hero stat restored at his request as "8 project areas" (count of `categories`); not "research areas" because Startups and Embedded are not research.
 - **2026-12-13** Honors moved under the degrees they belong to (Education); `profile.honors` no longer exists and section 06 is Publications only. Document column in Experience/Education appears from `xl` (1280px); below that the links sit under the text. Hero headline is one step smaller between 1024 and 1279px.
 - **2026-12-27** SureSend `live` link removed from `projects.ts` at Awais's request: the Render demo is offline (503). Restore it only after the demo answers again.
+- **2027-01-02** Micro-interactions added (see section 4). Local testing note: Chrome DevTools' window gets throttled to a few frames a second when it is not in front, so measure springs in a later call than the action, not mid-script.
 - **2026-12-27** Footer copyright shows 2027 a few days early (Awais's request): `Math.max(2027, current year)` in `Footer.tsx`.
 
 ## 10b. Resumes

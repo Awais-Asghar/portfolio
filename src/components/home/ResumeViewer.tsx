@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +12,14 @@ type ResumeId = (typeof profile.resumes)[number]["id"];
 export function ResumeViewer() {
   const [active, setActive] = useState<ResumeId>(profile.resumes[0].id);
   const current = profile.resumes.find((r) => r.id === active) ?? profile.resumes[0];
+  const [loadedId, setLoadedId] = useState<ResumeId | null>(null);
+  const loaded = loadedId === current.id;
+
+  // Some browsers never fire load for an embedded PDF; do not leave the skeleton up forever.
+  useEffect(() => {
+    const t = setTimeout(() => setLoadedId(current.id), 4000);
+    return () => clearTimeout(t);
+  }, [current.id]);
 
   return (
     <div className="mt-10">
@@ -57,17 +65,47 @@ export function ResumeViewer() {
           <Download size={14} /> Download this version
         </Button>
       </div>
-      <div className="mt-3 overflow-hidden rounded-md border border-rule bg-paper-2">
+      <div className="relative mt-3 overflow-hidden rounded-md border border-rule bg-paper-2">
         <iframe
           key={current.id}
           src={`${current.file}#view=FitH&toolbar=0`}
           title={`${profile.name} - ${current.label}`}
-          className="h-[80vh] w-full"
+          onLoad={() => setLoadedId(current.id)}
+          className={cn("h-[80vh] w-full transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
         />
+        <ResumeSkeleton hidden={loaded} />
       </div>
       <p className="mt-3 text-center text-xs text-muted">
         If the preview does not load in your browser, use the download buttons above.
       </p>
+    </div>
+  );
+}
+
+/** A page-shaped placeholder in the resume's own layout: name, contact line, then sections of lines. */
+function ResumeSkeleton({ hidden }: { hidden: boolean }) {
+  const line = "h-2.5 rounded-full bg-rule";
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute inset-0 flex justify-center overflow-hidden p-6 transition-opacity duration-500",
+        hidden ? "opacity-0" : "opacity-100",
+      )}
+    >
+      <div className="w-full max-w-3xl animate-pulse rounded-sm bg-paper p-8 shadow-card motion-reduce:animate-none">
+        <div className="mx-auto h-6 w-52 rounded-full bg-rule-strong" />
+        <div className={cn(line, "mx-auto mt-3 w-80 max-w-full")} />
+        {[0, 1, 2, 3].map((s) => (
+          <div key={s} className="mt-8">
+            <div className="h-3 w-32 rounded-full bg-rule-strong" />
+            <div className="mt-2 h-px bg-rule" />
+            <div className={cn(line, "mt-4 w-full")} />
+            <div className={cn(line, "mt-2.5 w-11/12")} />
+            <div className={cn(line, "mt-2.5 w-4/5")} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

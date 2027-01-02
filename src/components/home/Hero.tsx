@@ -7,6 +7,7 @@ import { categories } from "@/data/categories";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { Button } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/effects";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -38,12 +39,16 @@ export function Hero() {
             {profile.tagline}
           </motion.p>
           <motion.div {...anim(3)} className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href="/projects">
-              View work <ArrowDown size={15} />
-            </Button>
-            <Button href={profile.resumes[0].file} variant="secondary" download>
-              Download resume
-            </Button>
+            <Magnetic>
+              <Button href="/projects">
+                View work <ArrowDown size={15} />
+              </Button>
+            </Magnetic>
+            <Magnetic>
+              <Button href={profile.resumes[0].file} variant="secondary" download>
+                Download resume
+              </Button>
+            </Magnetic>
             <Button
               variant="ghost"
               onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
