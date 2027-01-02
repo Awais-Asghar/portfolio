@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, GitFork, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, GitFork, Lock } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
 import { projects, projectBySlug, githubUrl, thumbnailSrc } from "@/data/projects";
 import { categoryById } from "@/data/categories";
@@ -12,7 +12,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ReadmeRenderer } from "@/components/projects/ReadmeRenderer";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Magnetic } from "@/components/ui/effects";
+import { Magnetic, Spotlight } from "@/components/ui/effects";
 
 export const revalidate = 86400;
 export const dynamicParams = false;
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: Params) {
                 {p.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="bg-paper p-4 odd:last:col-span-2 sm:odd:last:col-span-1 lg:odd:last:col-span-2"
+                    className="bg-paper p-4 transition-colors duration-300 hover:bg-paper-2 odd:last:col-span-2 sm:odd:last:col-span-1 lg:odd:last:col-span-2"
                   >
                     <dd className="font-serif text-[1.9rem] font-medium leading-none">{m.value}</dd>
                     <dt className="mt-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-muted">{m.label}</dt>
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: Params) {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {p.tech.map((t) => (
                   <li key={t}>
-                    <Badge>{t}</Badge>
+                    <Badge interactive>{t}</Badge>
                   </li>
                 ))}
               </ul>
@@ -132,14 +132,22 @@ export default async function ProjectPage({ params }: Params) {
               <p className="eyebrow">Tags</p>
               <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-2">
                 {p.tags.map((t) => (
-                  <li key={t}>#{t.replace(/\s+/g, "-").toLowerCase()}</li>
+                  <li key={t}>
+                    <Link
+                      href={`/projects?q=${encodeURIComponent(t)}`}
+                      title={`Projects tagged ${t}`}
+                      className="transition-colors hover:text-accent"
+                    >
+                      #{t.replace(/\s+/g, "-").toLowerCase()}
+                    </Link>
+                  </li>
                 ))}
               </ul>
             </div>
           </aside>
         </header>
 
-        <div className="mt-12 overflow-hidden rounded-md border border-rule bg-paper-2">
+        <div className="group/hero mt-12 overflow-hidden rounded-md border border-rule bg-paper-2">
           <Image
             src={thumbnailSrc(p)}
             alt={`${p.title} thumbnail`}
@@ -148,7 +156,7 @@ export default async function ProjectPage({ params }: Params) {
             sizes="(min-width: 1280px) 1140px, 100vw"
             priority
             unoptimized={thumbnailSrc(p).endsWith(".svg")}
-            className="aspect-[16/10] w-full object-cover"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover/hero:scale-[1.015]"
           />
         </div>
       </div>
@@ -185,7 +193,7 @@ export default async function ProjectPage({ params }: Params) {
           </div>
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-6">
-              <div className="rounded-md border border-rule p-5 text-sm">
+              <Spotlight className="overflow-hidden rounded-md border border-rule p-5 text-sm">
                 <p className="eyebrow">Repository</p>
                 {p.isPrivate ? (
                   <p className="mt-2 text-muted">Private, available on request.</p>
@@ -205,7 +213,7 @@ export default async function ProjectPage({ params }: Params) {
                 <p className="eyebrow mt-4">Category</p>
                 <p className="mt-2 text-ink-2">{cat.label}</p>
                 <p className="mt-1 text-muted">{cat.blurb}</p>
-              </div>
+              </Spotlight>
             </div>
           </aside>
         </div>
@@ -218,8 +226,8 @@ export default async function ProjectPage({ params }: Params) {
               <p className="eyebrow">More in {cat.short}</p>
               <h2 className="mt-2 font-serif text-2xl font-medium md:text-3xl">Related projects</h2>
             </div>
-            <Link href={`/projects?c=${p.category}`} className="link-underline text-sm">
-              See all
+            <Link href={`/projects?c=${p.category}`} className="link-underline inline-flex items-center gap-1 text-sm">
+              See all <ArrowRight size={14} aria-hidden />
             </Link>
           </div>
           <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
@@ -235,5 +235,90 @@ export function Squash({ presses, children }: { presses: number; children: React
     >
       {children}
     </motion.span>
+  );
+}
+
+/**
+ * Spotlight: a soft accent light follows the cursor across a card, and an accent line runs along
+ * its top edge while hovered (the same language as the toolkit cells). Pure colour, no movement,
+ * so it stays under reduced motion.
+ */
+export function Spotlight({ children, className }: { children: ReactNode; className?: string }) {
+  function track(e: React.PointerEvent<HTMLDivElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }
+  return (
+    <div onPointerMove={track} className={cn("group/spot relative", className)}>
+      <span
+        aria-hidden
+        className="skill-spot pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover/spot:scale-x-100"
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+/**
+ * Count up: a number rises from zero to its value the first time it scrolls into view. The real
+ * value is what the server renders, so it reads correctly without JavaScript and for crawlers.
+ */
+export function CountUp({ value, duration = 1.3 }: { value: string; duration?: number }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const target = Number.parseFloat(value);
+  const decimals = (value.split(".")[1] ?? "").length;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !inView || reduce || Number.isNaN(target)) return;
+    const run = animate(0, target, {
+      duration,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => {
+        el.textContent = v.toFixed(decimals);
+      },
+    });
+    return () => run.stop();
+  }, [inView, reduce, target, decimals, duration]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {value}
+    </span>
+  );
+}
+
+/**
+ * Drawn rule: a section's top hairline draws in from the left the first time it scrolls into view,
+ * led by a short accent mark under the section number.
+ */
+export function DrawnRule() {
+  const reduce = useReducedMotion();
+  const draw = (delay: number) =>
+    reduce ? { duration: 0 } : { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] as const };
+  return (
+    <div aria-hidden className="relative h-px w-full">
+      <motion.span
+        className="absolute inset-0 origin-left bg-rule"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+        transition={draw(0)}
+      />
+      <motion.span
+        className="absolute left-0 top-0 h-px w-10 origin-left bg-accent"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+        transition={draw(0.15)}
+      />
+    </div>
   );
 }

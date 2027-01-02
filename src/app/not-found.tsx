@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/effects";
 
 export default function NotFound() {
   return (
@@ -14,7 +15,9 @@ export default function NotFound() {
         The link may be old, or the project may have moved. Everything I have built is listed on the work page.
       </p>
       <div className="mt-8 flex gap-3">
-        <Button href="/projects">Browse projects</Button>
+        <Magnetic>
+          <Button href="/projects">Browse projects</Button>
+        </Magnetic>
         <Link href="/" className="link-underline self-center text-sm">
           Back home
         </Link>

@@ -7,7 +7,7 @@ import { categories } from "@/data/categories";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { Button } from "@/components/ui/Button";
-import { Magnetic } from "@/components/ui/effects";
+import { CountUp, Magnetic, VelocityTilt } from "@/components/ui/effects";
 import { TypingBubble } from "@/components/ui/TypingBubble";
 
 export function Hero() {
@@ -68,6 +68,7 @@ export function Hero() {
         </div>
 
         <motion.div {...anim(2)} className="relative mx-auto w-full max-w-sm lg:max-w-none">
+          <VelocityTilt maxDeg={3}>
           <div className="relative overflow-hidden rounded-md border border-rule bg-paper-2 shadow-card">
             <Image
               src={profile.avatar}
@@ -89,6 +90,7 @@ export function Hero() {
               </a>
             </div>
           </div>
+          </VelocityTilt>
           <p className="mt-3 flex items-center justify-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
             <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
             Open to AI / ML roles and research
@@ -103,7 +105,9 @@ function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
       <dt className="sr-only">{label}</dt>
-      <dd className="font-serif text-3xl font-medium leading-none md:text-4xl">{value}</dd>
+      <dd className="font-serif text-3xl font-medium leading-none md:text-4xl">
+        <CountUp value={value} />
+      </dd>
       <dd className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">{label}</dd>
     </div>
   );

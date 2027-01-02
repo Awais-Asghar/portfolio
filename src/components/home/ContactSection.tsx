@@ -178,8 +178,8 @@ function Field({
   className?: string;
 }) {
   return (
-    <div className={className}>
-      <label htmlFor={id} className="eyebrow">
+    <div className={`group/field ${className}`}>
+      <label htmlFor={id} className="eyebrow transition-colors group-focus-within/field:text-accent">
         {label}
       </label>
       {children}

@@ -119,6 +119,9 @@
   .group:hover svg.lucide-arrow-up-right {
     transform: translate(2px, -2px);
   }
+  :is(a, button):hover > svg.lucide-arrow-up {
+    transform: translateY(-2px);
+  }
   :is(a, button):hover > svg.lucide-arrow-down {
     transform: translateY(2px);
   }

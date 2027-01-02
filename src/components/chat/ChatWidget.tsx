@@ -519,7 +519,7 @@ export function ChatWidget({ projectTitles }: { projectTitles: Record<string, st
                         <button
                           type="button"
                           onClick={() => void send(s)}
-                          className="rounded-full border border-rule bg-paper px-3 py-1.5 text-left text-xs text-ink-2 transition hover:border-ink hover:text-ink"
+                          className="rounded-full border border-rule bg-paper px-3 py-1.5 text-left text-xs text-ink-2 transition-[background-color,color,border-color,translate] duration-200 hover:border-ink hover:bg-ink hover:text-paper motion-safe:hover:-translate-y-0.5"
                         >
                           {s}
                         </button>
