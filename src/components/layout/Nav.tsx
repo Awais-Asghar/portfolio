@@ -64,7 +64,7 @@ export function Nav() {
                 onFocus={() => setHovered(l.href)}
                 onBlur={() => setHovered(null)}
                 className={cn(
-                  "relative isolate rounded-full px-3 py-1.5 text-sm text-ink-2 transition-colors hover:text-ink",
+                  "relative isolate rounded-full px-3 py-1.5 text-sm text-ink-2 transition-colors hover:text-ink focus-visible:text-ink",
                   active && "text-ink underline decoration-accent decoration-2 underline-offset-8",
                 )}
               >
@@ -72,7 +72,7 @@ export function Nav() {
                   <motion.span
                     layoutId="nav-hover-pill"
                     aria-hidden
-                    className="absolute inset-0 -z-10 rounded-full bg-paper-2"
+                    className="absolute inset-0 -z-10 rounded-full border border-ink/50 bg-ink/[0.1]"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -100,7 +100,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/50 text-ink transition-colors hover:border-ink"
           >
             {open ? <X size={16} /> : <Menu size={16} />}
           </button>

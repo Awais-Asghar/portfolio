@@ -35,7 +35,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={mounted && theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/50 text-ink transition hover:border-ink hover:bg-ink/[0.1] ${className}`}
     >
       <Squash presses={presses}>{mounted && theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</Squash>
     </button>

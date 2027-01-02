@@ -119,6 +119,12 @@
   .group:hover svg.lucide-arrow-up-right {
     transform: translate(2px, -2px);
   }
+  svg.send-plane {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  button:hover > svg.send-plane {
+    transform: translate(3px, -2px) rotate(-8deg);
+  }
   :is(a, button):hover > svg.lucide-arrow-up {
     transform: translateY(-2px);
   }
