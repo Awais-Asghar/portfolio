@@ -83,6 +83,43 @@
   }
 }
 
+/* "Ask me anything": the dots in the chat bubble bounce like someone typing, on hover or focus. */
+.typing-dots circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.group:hover .typing-dots circle,
+.group:focus-visible .typing-dots circle {
+  opacity: 1;
+  animation: typing-dot 0.9s ease-in-out infinite;
+}
+.group:hover .typing-dots circle:nth-child(2),
+.group:focus-visible .typing-dots circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.group:hover .typing-dots circle:nth-child(3),
+.group:focus-visible .typing-dots circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-2.5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .typing-dots circle,
+  .group:focus-visible .typing-dots circle {
+    animation: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

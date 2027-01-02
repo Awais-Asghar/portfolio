@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { categories } from "@/data/categories";
 import { profile } from "@/data/profile";
@@ -49,12 +49,15 @@ export function Hero() {
                 Download resume
               </Button>
             </Magnetic>
-            <Button
-              variant="ghost"
-              onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
-            >
-              <MessageCircle size={15} /> Ask me anything
-            </Button>
+            <Magnetic>
+              <Button
+                variant="ghost"
+                className="group"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
+              >
+                <TypingBubble /> Ask me anything
+              </Button>
+            </Magnetic>
           </motion.div>
           <motion.dl {...anim(4)} className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-rule pt-6">
             <Stat value={String(projects.length)} label="projects shipped" />
@@ -102,5 +105,32 @@ function Stat({ value, label }: { value: string; label: string }) {
       <dd className="font-serif text-3xl font-medium leading-none md:text-4xl">{value}</dd>
       <dd className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">{label}</dd>
     </div>
+  );
+}
+
+/**
+ * Lucide's chat bubble with three dots inside. On hover or keyboard focus the dots bounce like
+ * someone typing a reply, which says what the button opens. Static under reduced motion.
+ */
+function TypingBubble() {
+  return (
+    <svg
+      aria-hidden
+      width={15}
+      height={15}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+      <g className="typing-dots" fill="currentColor" stroke="none">
+        <circle cx="8" cy="12" r="1.3" />
+        <circle cx="12" cy="12" r="1.3" />
+        <circle cx="16" cy="12" r="1.3" />
+      </g>
+    </svg>
   );
 }
