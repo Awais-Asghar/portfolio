@@ -12,6 +12,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ReadmeRenderer } from "@/components/projects/ReadmeRenderer";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/effects";
 
 export const revalidate = 86400;
 export const dynamicParams = false;
@@ -80,19 +81,25 @@ export default async function ProjectPage({ params }: Params) {
 
             <div className="mt-7 flex flex-wrap gap-3">
               {!p.isPrivate && (
-                <Button href={githubUrl(p)} external>
-                  <GithubIcon size={15} /> Source on GitHub
-                </Button>
+                <Magnetic>
+                  <Button href={githubUrl(p)} external>
+                    <GithubIcon size={15} /> Source on GitHub
+                  </Button>
+                </Magnetic>
               )}
               {p.live && (
-                <Button href={p.live} variant={p.isPrivate ? "primary" : "secondary"} external>
-                  Live site <ArrowUpRight size={15} />
-                </Button>
+                <Magnetic>
+                  <Button href={p.live} variant={p.isPrivate ? "primary" : "secondary"} external>
+                    Live site <ArrowUpRight size={15} />
+                  </Button>
+                </Magnetic>
               )}
               {p.isPrivate && !p.live && (
-                <Button href="/#contact" variant="secondary">
-                  Ask for a walkthrough
-                </Button>
+                <Magnetic>
+                  <Button href="/#contact" variant="secondary">
+                    Ask for a walkthrough
+                  </Button>
+                </Magnetic>
               )}
             </div>
           </div>

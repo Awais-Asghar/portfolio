@@ -245,50 +245,62 @@ export const profile = {
   skills: [
     {
       group: "Machine learning & AI",
+      area: "ai",
       items: ["Python", "C / C++", "PyTorch", "TensorFlow", "Keras", "Scikit-learn", "XGBoost", "NumPy", "Pandas", "OpenCV", "SciPy", "CUDA"],
     },
     {
       group: "LLMs & GenAI",
+      area: "ai",
       items: ["LLMs", "Prompt engineering", "Structured output (JSON)", "RAG", "Advanced RAG", "HyDE", "Multi-Query", "CRAG", "Self-RAG", "Hybrid search", "Reranking", "Groq API", "Llama 3"],
     },
     {
       group: "Fine-tuning",
+      area: "ai",
       items: ["LoRA", "QLoRA", "PEFT", "Embedding fine-tuning", "Contrastive learning", "Unsloth", "Hugging Face Transformers", "Hugging Face Hub"],
     },
     {
       group: "LLM frameworks",
+      area: "ai",
       items: ["LangChain (LCEL)", "LangGraph", "CrewAI", "Sentence-Transformers", "RAGAS", "DeepEval"],
     },
     {
       group: "Vector search",
+      area: "ai",
       items: ["Qdrant", "FAISS", "Embeddings", "Semantic search", "BM25", "Chunking strategies"],
     },
     {
       group: "Evaluation & observability",
+      area: "ai",
       items: ["RAG evaluation", "LLM-as-a-judge", "LangFuse", "Tracing", "Latency and cost monitoring"],
     },
     {
       group: "Backend & web",
+      area: "software",
       items: ["FastAPI", "REST APIs", "Pydantic", "Async programming", "pytest", "Node.js", "TypeScript", "JavaScript", "Next.js", "React"],
     },
     {
       group: "Databases",
+      area: "software",
       items: ["Supabase", "PostgreSQL", "MySQL", "SQL Server"],
     },
     {
       group: "MLOps & DevOps",
+      area: "software",
       items: ["CI/CD", "GitHub Actions", "Docker", "GitHub Container Registry", "Secrets management", "Model deployment", "Hugging Face Spaces", "Vercel", "Render"],
     },
     {
       group: "Edge AI & FPGA",
+      area: "hardware",
       items: ["Quantization", "Model compression", "Vivado", "SystemVerilog", "Verilog", "RISC-V", "Quartus", "ModelSim", "Zybo Z7-20", "Artix-7", "DE1-SoC"],
     },
     {
       group: "Embedded systems",
+      area: "hardware",
       items: ["STM32", "ESP32", "FreeRTOS", "Arduino / AVR", "Jetson Nano", "Pixhawk", "Embedded C", "Assembly", "MATLAB / Simulink", "UART / I2C / SPI"],
     },
     {
       group: "Data & tools",
+      area: "software",
       items: ["HDF5", "CANFAR", "Power BI", "Tableau", "Excel", "Matplotlib", "Seaborn", "Git / GitHub", "Linux", "Jupyter", "LaTeX"],
     },
   ],

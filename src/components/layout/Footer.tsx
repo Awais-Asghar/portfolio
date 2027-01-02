@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { profile } from "@/data/profile";
+import { Magnetic } from "@/components/ui/effects";
 
 export function Footer() {
   // 2027 a few days early (Awais). Pre-built pages keep the build year until the next deploy.
@@ -15,31 +16,37 @@ export function Footer() {
           </p>
           <p className="mt-3 max-w-sm text-sm text-muted">{profile.tagline}</p>
           <div className="mt-5 flex gap-3">
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink"
-            >
-              <GithubIcon size={16} />
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink"
-            >
-              <LinkedinIcon size={16} />
-            </a>
-            <a
-              href={profile.links.email}
-              aria-label="Email"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink"
-            >
-              <Mail size={16} />
-            </a>
+            <Magnetic strength={0.35} max={5}>
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink"
+              >
+                <GithubIcon size={16} />
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.35} max={5}>
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink"
+              >
+                <LinkedinIcon size={16} />
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.35} max={5}>
+              <a
+                href={profile.links.email}
+                aria-label="Email"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink-2 transition hover:border-rule-strong hover:text-ink"
+              >
+                <Mail size={16} />
+              </a>
+            </Magnetic>
           </div>
         </div>
         <div>

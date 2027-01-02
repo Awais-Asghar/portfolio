@@ -27,16 +27,24 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     return m;
   }, [projects]);
 
-  const visible = useMemo(() => {
-    return projects
+  const index = useMemo(
+    () =>
+      new Map(
+        projects.map((p) => {
+          const hay = [p.title, p.tagline, p.summary, ...p.tags, ...p.tech, p.repo].join(" ").toLowerCase();
+          return [p.slug, { hay, words: hay.split(/[^a-z0-9+#]+/).filter(Boolean) }];
+        }),
+      ),
+    [projects],
+  );
+
+  const { visible, approximate } = useMemo(() => {
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const pool = projects
       .filter((p) => active === ALL || p.category === active)
-      .filter((p) => {
-        if (!q) return true;
-        const hay = [p.title, p.tagline, p.summary, ...p.tags, ...p.tech, p.repo].join(" ").toLowerCase();
-        return hay.includes(q);
-      })
       .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99) || b.year - a.year);
-  }, [projects, active, q]);
+    return search(pool, tokens, index);
+  }, [projects, active, q, index]);
 
   function select(id: CategoryId | typeof ALL) {
     setActive(id);
@@ -95,6 +103,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         {visible.length} {visible.length === 1 ? "project" : "projects"}
         {active !== ALL && ` in ${categories.find((c) => c.id === active)?.label}`}
         {q && ` matching “${query.trim()}”`}
+        {q && approximate && " (including close spellings)"}
       </p>
 
       {visible.length === 0 ? (
@@ -111,6 +120,53 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         </ul>
       )}
     </div>
+  );
+}
+
+type SearchIndex = Map<string, { hay: string; words: string[] }>;
+
+/**
+ * Like "did you mean": exact matches win; close spellings are tried only when nothing matches
+ * exactly, whole-word typos ("cahce" for cache) before typos in a half-typed word ("simulat").
+ */
+function search(pool: Project[], tokens: string[], index: SearchIndex) {
+  if (!tokens.length) return { visible: pool, approximate: false };
+  const matchAt = (level: number) =>
+    pool.filter((p) => {
+      const { hay, words } = index.get(p.slug)!;
+      return tokens.every((t) => hay.includes(t) || (level > 0 && closeMatch(t, words, level === 2)));
+    });
+  const exact = matchAt(0);
+  if (exact.length) return { visible: exact, approximate: false };
+  const whole = matchAt(1);
+  if (whole.length) return { visible: whole, approximate: true };
+  const partial = matchAt(2);
+  return { visible: partial, approximate: partial.length > 0 };
+}
+
+/** True when two words differ by at most one letter: one changed, missing, extra or swapped. */
+function withinOneEdit(a: string, b: string) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) {
+    if (a.slice(i + 1) === b.slice(i + 1)) return true;
+    return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+  }
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+/**
+ * A typo-tolerant match for one search word; words under four letters must match exactly.
+ * With `partial`, the word may also be the start of a longer one ("simulat" in simulator).
+ */
+function closeMatch(token: string, words: string[], partial: boolean) {
+  if (token.length < 4) return false;
+  return words.some(
+    (w) =>
+      withinOneEdit(token, w) ||
+      (partial && w.length > token.length && withinOneEdit(token, w.slice(0, token.length))),
   );
 }
 

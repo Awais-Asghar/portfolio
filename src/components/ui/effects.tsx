@@ -32,7 +32,17 @@ export function usePointerMotion() {
 const SPRING = { stiffness: 260, damping: 18, mass: 0.4 };
 
 /** Magnetic button: the child leans a few pixels toward the cursor and springs back when it leaves. */
-export function Magnetic({ children, strength = 0.22, max = 7 }: { children: ReactNode; strength?: number; max?: number }) {
+export function Magnetic({
+  children,
+  strength = 0.22,
+  max = 7,
+  className = "inline-flex",
+}: {
+  children: ReactNode;
+  strength?: number;
+  max?: number;
+  className?: string;
+}) {
   const enabled = usePointerMotion();
   const x = useSpring(0, SPRING);
   const y = useSpring(0, SPRING);
@@ -50,7 +60,7 @@ export function Magnetic({ children, strength = 0.22, max = 7 }: { children: Rea
   }
 
   return (
-    <motion.span className="inline-flex" style={{ x, y }} onPointerMove={move} onPointerLeave={leave}>
+    <motion.span className={className} style={{ x, y }} onPointerMove={move} onPointerLeave={leave}>
       {children}
     </motion.span>
   );

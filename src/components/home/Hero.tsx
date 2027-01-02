@@ -8,6 +8,7 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/effects";
+import { TypingBubble } from "@/components/ui/TypingBubble";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -108,29 +109,3 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-/**
- * Lucide's chat bubble with three dots inside. On hover or keyboard focus the dots bounce like
- * someone typing a reply, which says what the button opens. Static under reduced motion.
- */
-function TypingBubble() {
-  return (
-    <svg
-      aria-hidden
-      width={15}
-      height={15}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-      <g className="typing-dots" fill="currentColor" stroke="none">
-        <circle cx="8" cy="12" r="1.3" />
-        <circle cx="12" cy="12" r="1.3" />
-        <circle cx="16" cy="12" r="1.3" />
-      </g>
-    </svg>
-  );
-}

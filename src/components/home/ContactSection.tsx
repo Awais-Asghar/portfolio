@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Loader2, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { ProgressFill } from "@/components/ui/effects";
+import { TypingBubble } from "@/components/ui/TypingBubble";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 
@@ -70,9 +71,12 @@ export function ContactSection() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
-            className="mt-8 inline-flex items-center gap-2 text-sm text-ink-2 transition hover:text-ink"
+            className="group mt-8 inline-flex items-center gap-2 text-sm text-ink-2 transition hover:text-ink"
           >
-            <MessageCircle size={15} /> Prefer to chat? Ask the assistant, it can message me too.
+            <TypingBubble />
+            <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+              Prefer to chat? Ask the assistant, it can message me too.
+            </span>
           </button>
         </div>
 

@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
 import { ResumeViewer } from "@/components/home/ResumeViewer";
+import { Magnetic } from "@/components/ui/effects";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -28,9 +29,11 @@ export default function ResumePage() {
         </div>
         <div className="flex flex-col gap-3">
           {profile.resumes.map((r, i) => (
-            <Button key={r.id} href={r.file} variant={i === 0 ? "primary" : "secondary"} download>
-              <Download size={15} /> {r.label}
-            </Button>
+            <Magnetic key={r.id} className="flex" max={5}>
+              <Button href={r.file} variant={i === 0 ? "primary" : "secondary"} download className="w-full">
+                <Download size={15} /> {r.label}
+              </Button>
+            </Magnetic>
           ))}
         </div>
       </header>

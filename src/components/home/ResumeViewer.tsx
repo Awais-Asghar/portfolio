@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ export function ResumeViewer() {
   const [active, setActive] = useState<ResumeId>(profile.resumes[0].id);
   const current = profile.resumes.find((r) => r.id === active) ?? profile.resumes[0];
   const [loadedId, setLoadedId] = useState<ResumeId | null>(null);
+  const reduce = useReducedMotion();
   const loaded = loadedId === current.id;
 
   // Some browsers never fire load for an embedded PDF; do not leave the skeleton up forever.
@@ -23,6 +25,7 @@ export function ResumeViewer() {
 
   return (
     <div className="mt-10">
+      <LayoutGroup id="resume-switch">
       <ul className="grid gap-4 md:grid-cols-3" role="tablist" aria-label="Choose a resume to preview">
         {profile.resumes.map((r) => {
           const selected = r.id === active;
@@ -34,10 +37,18 @@ export function ResumeViewer() {
                 aria-selected={selected}
                 onClick={() => setActive(r.id)}
                 className={cn(
-                  "flex h-full w-full flex-col items-start rounded-md border p-5 text-left transition",
-                  selected ? "border-ink bg-paper-2" : "border-rule hover:border-rule-strong",
+                  "relative isolate flex h-full w-full flex-col items-start rounded-md border p-5 text-left transition-[border-color,transform] duration-200",
+                  selected ? "border-ink" : "border-rule hover:border-rule-strong motion-safe:hover:-translate-y-0.5",
                 )}
               >
+                {selected && (
+                  <motion.span
+                    layoutId="resume-card"
+                    aria-hidden
+                    className="absolute inset-0 -z-10 rounded-[5px] bg-paper-2"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }}
+                  />
+                )}
                 <span className="flex w-full flex-col-reverse items-start gap-2">
                   <span className="font-serif text-xl">{r.label}</span>
                   <span
@@ -55,6 +66,7 @@ export function ResumeViewer() {
           );
         })}
       </ul>
+      </LayoutGroup>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow">

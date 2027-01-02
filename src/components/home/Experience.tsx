@@ -35,7 +35,9 @@ export function Experience() {
               </ul>
               <div className="mt-4 flex flex-wrap gap-2">
                 {e.tags.map((t) => (
-                  <Badge key={t}>{t}</Badge>
+                  <Badge key={t} interactive>
+                    {t}
+                  </Badge>
                 ))}
               </div>
             </div>

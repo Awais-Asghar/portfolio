@@ -10,10 +10,14 @@ export function About() {
     <Section id="about" index="02" eyebrow="About" title="I build AI, and I know the hardware it runs on.">
       <Reveal>
         <p className="max-w-4xl font-serif text-[1.35rem] leading-relaxed text-ink md:text-[1.6rem]">{profile.about.lead}</p>
-        <dl className="mt-12 grid gap-10 border-t border-rule pt-8 lg:grid-cols-3">
+        <dl className="mt-12 grid gap-10 border-t border-rule lg:grid-cols-3">
           {profile.about.parts.map((p) => (
-            <div key={p.label}>
-              <dt className={label}>{p.label}</dt>
+            <div key={p.label} className="group relative pt-8">
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100"
+              />
+              <dt className={`${label} transition-colors group-hover:text-accent`}>{p.label}</dt>
               <dd className="mt-3 leading-relaxed text-ink-2">{p.text}</dd>
             </div>
           ))}
@@ -22,7 +26,7 @@ export function About() {
           <p className={label}>Interests</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {profile.interests.map((i) => (
-              <Badge key={i} tone="outline">
+              <Badge key={i} tone="outline" interactive>
                 {i}
               </Badge>
             ))}

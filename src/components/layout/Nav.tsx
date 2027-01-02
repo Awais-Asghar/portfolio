@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { Magnetic } from "@/components/ui/effects";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [origin, setOrigin] = useState("100% 0%");
+  const [hovered, setHovered] = useState<string | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
 
@@ -50,24 +52,44 @@ export function Nav() {
           Awais Asghar<span className="text-accent">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <LayoutGroup id="nav-hover">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary" onMouseLeave={() => setHovered(null)}>
           {links.map((l) => {
             const active = l.href === "/projects" && pathname.startsWith("/projects");
             return (
               <Link
                 key={l.href}
                 href={l.href}
+                onMouseEnter={() => setHovered(l.href)}
+                onFocus={() => setHovered(l.href)}
+                onBlur={() => setHovered(null)}
                 className={cn(
-                  "text-sm text-ink-2 transition hover:text-ink",
+                  "relative isolate rounded-full px-3 py-1.5 text-sm text-ink-2 transition-colors hover:text-ink",
                   active && "text-ink underline decoration-accent decoration-2 underline-offset-8",
                 )}
               >
+                {hovered === l.href && (
+                  <motion.span
+                    layoutId="nav-hover-pill"
+                    aria-hidden
+                    className="absolute inset-0 -z-10 rounded-full bg-paper-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }}
+                  />
+                )}
                 {l.label}
               </Link>
             );
           })}
-          <ThemeToggle />
+          <span className="ml-3 inline-flex">
+            <Magnetic strength={0.3} max={4}>
+              <ThemeToggle />
+            </Magnetic>
+          </span>
         </nav>
+        </LayoutGroup>
 
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />

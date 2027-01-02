@@ -5,10 +5,13 @@ export function Badge({
   children,
   className,
   tone = "neutral",
+  interactive = false,
 }: {
   children: ReactNode;
   className?: string;
   tone?: "neutral" | "accent" | "outline";
+  /** Lifts and fills with ink on hover; for skill and interest chips, not status labels. */
+  interactive?: boolean;
 }) {
   return (
     <span
@@ -17,6 +20,8 @@ export function Badge({
         tone === "neutral" && "bg-paper-2 text-ink-2",
         tone === "accent" && "bg-accent-soft text-accent",
         tone === "outline" && "border border-rule text-muted",
+        interactive &&
+          "cursor-default transition-[background-color,color,border-color,transform] duration-200 hover:border-ink hover:bg-ink hover:text-paper motion-safe:hover:-translate-y-0.5",
         className,
       )}
     >
